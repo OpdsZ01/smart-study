@@ -283,7 +283,7 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
     </div>
     <div class="canvas-wrap" id="graphCanvasWrap">
       <canvas id="graphCanvas"></canvas>
-      <div class="graph-hint" id="graphHint">🖱️ 拖拽移动 · 滚轮缩放 · 右键平移 · 点击查看详情 · 双击展开/收起子节点</div>
+      <div class="graph-hint" id="graphHint">🖱️ 拖拽移动 · 滚轮缩放 · 右键平移 · 单击查看详情 · 双击聚焦放大</div>
     </div>
     <div class="node-detail" id="nodeDetail">
       <button class="nd-close" onclick="closeDetail()">✕</button>
@@ -490,7 +490,7 @@ function initGraph() {
   let draggingNode = null, draggingCamera = false;
   let dragStart = { x:0, y:0 }, nodeDragStart = { x:0, y:0 };
 
-  const physics = { repulsion:9000, springLen:140, springK:0.05, damping:0.86, boundaryForce:0.12, margin:70 };
+  const physics = { repulsion:4500, springLen:130, springK:0.04, damping:0.85, boundaryForce:0.10, margin:70 };
 
   function getNodeById(id) { return nodes.find(n => n.id===id); }
   function getVisibleEdges() {
@@ -680,18 +680,25 @@ function initGraph() {
   });
   canvas.addEventListener('dblclick', e => {
     const node=hitTest(e.offsetX,e.offsetY);
-    if(node&&node.children&&node.children.length){
-      const childIds=new Set(node.children);
-      const visible=nodes.some(n=>childIds.has(n.id));
-      if(visible){nodes=nodes.filter(n=>!childIds.has(n.id));}
-      else{
-        node.children.forEach(cid=>{
-          const orig=initialNodes.find(n=>n.id===cid);
-          if(orig&&!nodes.find(n=>n.id===cid)){nodes.push(JSON.parse(JSON.stringify(orig)));
-            if(orig.children) orig.children.forEach(gcid=>{const gc=initialNodes.find(n=>n.id===gcid);if(gc&&!nodes.find(n=>n.id===gcid)) nodes.push(JSON.parse(JSON.stringify(gc)));});
-          }
-        });
+    if(node){
+      // Double-click: smoothly center & zoom to this node
+      const targetZoom = 1.5;
+      const targetX = e.offsetX - node.x * targetZoom;
+      const targetY = e.offsetY - node.y * targetZoom;
+      // Animate
+      const startCam = {x:cam.x, y:cam.y, zoom:cam.zoom};
+      const startTime = performance.now();
+      const duration = 400;
+      function anim(ts){
+        const t = Math.min((ts-startTime)/duration, 1);
+        const ease = 1 - Math.pow(1-t, 3); // ease-out
+        cam.x = startCam.x + (targetX - startCam.x) * ease;
+        cam.y = startCam.y + (targetY - startCam.y) * ease;
+        cam.zoom = startCam.zoom + (targetZoom - startCam.zoom) * ease;
+        if(t < 1) requestAnimationFrame(anim);
       }
+      requestAnimationFrame(anim);
+      showDetail(node);
     }
   });
 
