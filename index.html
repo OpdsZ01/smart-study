@@ -284,7 +284,7 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
     </div>
     <div class="canvas-wrap" id="graphCanvasWrap">
       <canvas id="graphCanvas"></canvas>
-      <div class="graph-hint" id="graphHint">🖱️ 拖拽移动 · 滚轮缩放 · 右键平移 · 单击查看详情 · 双击聚焦放大</div>
+      <div class="graph-hint" id="graphHint">🖱️ 拖拽移动 · 滚轮缩放 · 中键平移 · 单击查看详情 · 双击聚焦放大</div>
     </div>
     <div class="node-detail" id="nodeDetail">
       <button class="nd-close" onclick="closeDetail()">✕</button>
@@ -684,7 +684,7 @@ function initGraph() {
 
   // Events
   canvas.addEventListener('mousedown', e => {
-    if(e.button===2){draggingCamera=true;dragStart={x:e.clientX-cam.x,y:e.clientY-cam.y};return;}
+    if(e.button===1){e.preventDefault();draggingCamera=true;dragStart={x:e.clientX-cam.x,y:e.clientY-cam.y};return;}
     const node=hitTest(e.offsetX,e.offsetY);
     if(node){draggingNode=node;const wp=screenToWorld(e.offsetX,e.offsetY);nodeDragStart={x:wp.x-node.x,y:wp.y-node.y};showDetail(node);}
     else closeDetail();
