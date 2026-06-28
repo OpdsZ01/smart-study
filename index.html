@@ -3,1093 +3,1069 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>智学空间 SmartStudy - AI 学习工作台</title>
+<title>认知花园 · Cognition Garden — AI 驱动的知识生态系统</title>
 <style>
+  /* ═══════════════ RESET & VARIABLES ═══════════════ */
   :root {
-    --bg: #f0f4f8;
-    --card: #ffffff;
-    --text: #2d3748;
-    --text-secondary: #718096;
-    --accent: #667eea;
-    --accent2: #764ba2;
-    --danger: #fc8181;
-    --success: #68d391;
-    --warning: #f6ad55;
+    --bg: #fafbfc;
+    --surface: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
     --border: #e2e8f0;
-    --shadow: 0 4px 24px rgba(0,0,0,0.06);
-    --radius: 16px;
-    --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-
-  [data-theme="dark"] {
-    --bg: #1a202c;
-    --card: #2d3748;
-    --text: #e2e8f0;
-    --text-secondary: #a0aec0;
-    --border: #4a5568;
-    --shadow: 0 4px 24px rgba(0,0,0,0.3);
+    --primary: #7c3aed;
+    --primary-light: #a78bfa;
+    --primary-dark: #5b21b6;
+    --accent: #06b6d4;
+    --accent-light: #67e8f9;
+    --rose: #f43f5e;
+    --amber: #f59e0b;
+    --emerald: #10b981;
+    --radius-sm: 8px;
+    --radius: 14px;
+    --radius-lg: 20px;
+    --radius-xl: 28px;
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+    --transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
+  html { scroll-behavior: smooth; }
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    background: var(--bg);
+    font-family: var(--font);
     color: var(--text);
-    min-height: 100vh;
-    transition: background var(--transition), color var(--transition);
-    background-image:
-      radial-gradient(ellipse at 20% 50%, rgba(102,126,234,0.08) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 50%, rgba(118,75,162,0.06) 0%, transparent 50%);
+    background: var(--bg);
+    line-height: 1.7;
+    overflow-x: hidden;
   }
 
-  /* ── HEADER ── */
-  .header {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 20px 32px;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow);
-    position: sticky; top: 0; z-index: 100;
-    backdrop-filter: blur(12px);
+  /* ── TYPOGRAPHY ── */
+  .section-label {
+    display: inline-block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    margin-bottom: 16px;
   }
-  .logo {
-    display: flex; align-items: center; gap: 12px;
-    font-size: 1.4rem; font-weight: 700;
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
+  h2 {
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+  h3 {
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+    font-weight: 700;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, var(--primary), var(--accent));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
-  .logo-icon { font-size: 1.8rem; }
-  .header-actions { display: flex; gap: 12px; align-items: center; }
-  .btn {
-    padding: 10px 20px; border: none; border-radius: 12px;
-    cursor: pointer; font-size: 0.9rem; font-weight: 600;
-    transition: all var(--transition); display: flex; align-items: center; gap: 6px;
-  }
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), var(--accent2));
-    color: #fff;
-  }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(102,126,234,0.4); }
-  .btn-icon {
-    width: 40px; height: 40px; border-radius: 12px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); cursor: pointer;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 1.2rem; transition: all var(--transition);
-  }
-  .btn-icon:hover { background: var(--bg); transform: scale(1.05); }
+  .text-muted { color: var(--text-muted); }
 
   /* ── LAYOUT ── */
-  .container {
-    max-width: 1200px; margin: 0 auto; padding: 28px 24px;
-    display: grid; grid-template-columns: 1fr 1fr;
-    gap: 24px;
+  .section {
+    padding: 80px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
   }
-  @media (max-width: 860px) { .container { grid-template-columns: 1fr; } }
+  .section-full {
+    padding: 80px 24px;
+  }
 
-  .card {
-    background: var(--card); border-radius: var(--radius);
-    padding: 28px; box-shadow: var(--shadow);
-    border: 1px solid var(--border);
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.75);
+    backdrop-filter: blur(16px) saturate(180%);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+    display: flex; align-items: center; justify-content: space-between;
     transition: all var(--transition);
   }
-  .card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); }
-  .card-title {
-    font-size: 1.1rem; font-weight: 700; margin-bottom: 20px;
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+  .nav-logo {
+    font-weight: 800; font-size: 1.15rem;
     display: flex; align-items: center; gap: 8px;
   }
-  .card-title .icon { font-size: 1.3rem; }
+  .nav-logo .dot {
+    width: 10px; height: 10px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+  }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--text-muted);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    padding: 8px 20px; border-radius: 20px;
+    background: var(--primary); color: #fff !important;
+    font-weight: 600 !important;
+  }
 
-  /* ── POMODORO ── */
-  .pomodoro-section {
-    grid-column: 1 / -1;
-    display: grid; grid-template-columns: auto 1fr 1fr;
-    gap: 24px; align-items: center;
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; position: relative;
+    padding: 120px 24px 80px;
+    background: linear-gradient(180deg, #f5f3ff 0%, #ecfeff 50%, #fafbfc 100%);
+    overflow: hidden;
   }
-  @media (max-width: 860px) { .pomodoro-section { grid-template-columns: 1fr; } }
+  .hero-particles {
+    position: absolute; inset: 0; pointer-events: none;
+  }
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    animation: floatUp linear infinite;
+    opacity: 0.6;
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(100vh) scale(0); opacity: 0; }
+    10% { opacity: 0.6; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 800px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 20px; border-radius: 20px;
+    background: var(--surface); border: 1px solid var(--border);
+    font-size: 0.85rem; font-weight: 600;
+    margin-bottom: 28px;
+    box-shadow: var(--shadow-sm);
+    animation: fadeInDown 0.8s ease;
+  }
+  .hero-badge .ai-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--primary);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(124,58,237,0.4); }
+    50% { box-shadow: 0 0 0 12px rgba(124,58,237,0); }
+  }
+  .hero h1 {
+    font-size: clamp(2.4rem, 6vw, 4.2rem);
+    font-weight: 900; line-height: 1.15;
+    letter-spacing: -0.03em;
+    animation: fadeInUp 0.8s ease;
+  }
+  .hero-subtitle {
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    color: var(--text-muted);
+    margin-top: 20px; max-width: 560px;
+    margin-left: auto; margin-right: auto;
+    animation: fadeInUp 0.8s ease 0.15s both;
+  }
+  .hero-actions {
+    display: flex; gap: 14px; justify-content: center;
+    margin-top: 36px; flex-wrap: wrap;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px; border-radius: 30px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; cursor: pointer;
+    transition: all var(--transition);
+    border: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 20px rgba(124,58,237,0.35);
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(124,58,237,0.45);
+  }
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border: 2px solid var(--border);
+  }
+  .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+  .hero-scroll {
+    position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
+    animation: bounce 2s ease-in-out infinite;
+    cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    font-size: 0.8rem; color: var(--text-muted);
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50% { transform: translateX(-50%) translateY(10px); }
+  }
 
-  .timer-circle-wrap {
-    display: flex; flex-direction: column; align-items: center; gap: 16px;
+  /* ── PROBLEM SECTION ── */
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 20px; margin-top: 40px;
   }
-  .timer-svg { transform: rotate(-90deg); }
-  .timer-bg { fill: none; stroke: var(--border); stroke-width: 8; }
-  .timer-progress {
-    fill: none; stroke: url(#timerGradient); stroke-width: 8;
-    stroke-linecap: round; transition: stroke-dashoffset 1s linear;
+  .problem-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    padding: 32px 24px; border: 1px solid var(--border);
+    transition: all var(--transition);
+    position: relative; overflow: hidden;
   }
-  .timer-text { position: absolute; text-align: center; }
-  .timer-display {
-    font-size: 3.2rem; font-weight: 800; font-variant-numeric: tabular-nums;
-    letter-spacing: 2px;
+  .problem-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .problem-card .emoji { font-size: 2.4rem; display: block; margin-bottom: 14px; }
+  .problem-card h4 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+  .problem-card p { font-size: 0.9rem; color: var(--text-muted); }
+  .problem-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    opacity: 0; transition: opacity var(--transition);
   }
-  .timer-label { font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px; }
-  .timer-wrap {
-    position: relative; display: flex; align-items: center; justify-content: center;
-  }
-  .timer-controls { display: flex; gap: 10px; }
-  .timer-presets { display: flex; gap: 8px; flex-wrap: wrap; }
-  .preset {
-    padding: 8px 16px; border-radius: 20px; border: 1px solid var(--border);
-    background: var(--card); color: var(--text); cursor: pointer;
-    font-size: 0.85rem; font-weight: 600; transition: all var(--transition);
-  }
-  .preset.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-  .preset:hover:not(.active) { border-color: var(--accent); }
+  .problem-card:hover::before { opacity: 1; }
 
-  .session-info { text-align: center; }
-  .session-count { font-size: 2rem; font-weight: 800; color: var(--accent); }
-  .session-label { font-size: 0.85rem; color: var(--text-secondary); }
+  /* ── CONCEPT SECTION ── */
+  .concept-section {
+    background: linear-gradient(180deg, var(--bg) 0%, #f5f3ff 50%, #ecfeff 100%);
+  }
+  .concept-visual {
+    position: relative; margin: 48px auto 0;
+    max-width: 700px; aspect-ratio: 16/9;
+    background: var(--surface); border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .concept-canvas { width: 100%; height: 100%; }
 
-  /* ── TODO ── */
-  .todo-input-wrap { display: flex; gap: 8px; margin-bottom: 16px; }
-  .todo-input {
-    flex: 1; padding: 12px 16px; border-radius: 12px;
-    border: 2px solid var(--border); background: var(--bg);
-    color: var(--text); font-size: 0.95rem;
+  /* ── FEATURES ── */
+  .feature-block {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+    margin-top: 48px;
+  }
+  .feature-block.reverse { direction: rtl; }
+  .feature-block.reverse .feature-text { direction: ltr; }
+  .feature-text h3 { margin-bottom: 16px; }
+  .feature-text p { color: var(--text-muted); margin-bottom: 20px; }
+  .feature-list { list-style: none; }
+  .feature-list li {
+    padding: 8px 0; display: flex; align-items: center; gap: 10px;
+    font-size: 0.95rem;
+  }
+  .feature-list li .check {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--emerald);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .feature-list li .check::after { content: '✓'; color: #fff; font-size: 0.7rem; font-weight: 700; }
+  .feature-demo {
+    background: var(--surface); border-radius: var(--radius-xl);
+    border: 1px solid var(--border);
+    padding: 32px; min-height: 320px;
+    box-shadow: var(--shadow);
+    direction: ltr;
+  }
+
+  /* ── INTERACTIVE DEMO: KNOWLEDGE GRAPH ── */
+  .graph-container {
+    position: relative; width: 100%; height: 300px;
+    overflow: hidden;
+  }
+  .graph-node {
+    position: absolute; padding: 8px 16px; border-radius: 20px;
+    background: var(--surface); border: 2px solid var(--border);
+    font-size: 0.85rem; font-weight: 600; white-space: nowrap;
+    cursor: pointer; transition: all var(--transition);
+    box-shadow: var(--shadow-sm);
+    user-select: none;
+  }
+  .graph-node:hover { border-color: var(--primary); box-shadow: var(--shadow); }
+  .graph-node.center {
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff; border: none; font-size: 1rem; padding: 12px 22px;
+  }
+  .graph-line {
+    position: absolute; height: 2px;
+    background: var(--border);
+    transform-origin: left center;
+    pointer-events: none;
+  }
+  .graph-line.active { background: linear-gradient(90deg, var(--primary), var(--accent)); }
+
+  /* ── MINI AI CHAT ── */
+  .ai-chat {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 20px;
+    max-width: 500px;
+  }
+  .chat-messages { max-height: 200px; overflow-y: auto; margin-bottom: 12px; }
+  .chat-msg {
+    padding: 10px 14px; border-radius: 14px; margin-bottom: 8px;
+    font-size: 0.85rem; max-width: 85%;
+    animation: fadeInUp 0.3s ease;
+  }
+  .chat-msg.ai {
+    background: #f5f3ff; color: var(--text);
+    border-bottom-left-radius: 4px;
+  }
+  .chat-msg.user {
+    background: var(--primary); color: #fff;
+    margin-left: auto; border-bottom-right-radius: 4px;
+  }
+  .chat-input-wrap {
+    display: flex; gap: 8px;
+  }
+  .chat-input-wrap input {
+    flex: 1; padding: 10px 16px; border-radius: 20px;
+    border: 2px solid var(--border); font-size: 0.85rem;
+    font-family: var(--font); outline: none;
     transition: border var(--transition);
   }
-  .todo-input:focus { outline: none; border-color: var(--accent); }
-  .priority-select {
-    padding: 12px; border-radius: 12px;
-    border: 2px solid var(--border); background: var(--bg);
-    color: var(--text); cursor: pointer;
+  .chat-input-wrap input:focus { border-color: var(--primary); }
+  .chat-input-wrap button {
+    padding: 10px 20px; border-radius: 20px;
+    background: var(--primary); color: #fff; border: none;
+    font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    transition: all var(--transition);
   }
-  .todo-list { list-style: none; max-height: 320px; overflow-y: auto; }
-  .todo-item {
-    display: flex; align-items: center; gap: 10px;
-    padding: 12px 14px; margin-bottom: 8px;
-    border-radius: 12px; background: var(--bg);
-    transition: all var(--transition); animation: slideIn 0.3s ease;
-  }
-  @keyframes slideIn { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: translateX(0); } }
-  .todo-item.done { opacity: 0.5; }
-  .todo-item.done .todo-text { text-decoration: line-through; }
-  .todo-check {
-    width: 22px; height: 22px; border-radius: 50%; border: 2px solid var(--border);
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; transition: all var(--transition);
-  }
-  .todo-check:hover { border-color: var(--success); }
-  .todo-item.done .todo-check { background: var(--success); border-color: var(--success); }
-  .todo-item.done .todo-check::after { content: '✓'; color: #fff; font-size: 0.8rem; }
-  .todo-text { flex: 1; word-break: break-word; }
-  .todo-priority {
-    width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
-  }
-  .priority-high { background: var(--danger); }
-  .priority-medium { background: var(--warning); }
-  .priority-low { background: var(--success); }
-  .todo-delete {
-    cursor: pointer; opacity: 0.4; font-size: 1.2rem;
-    transition: opacity var(--transition); border: none; background: none; color: var(--text);
-  }
-  .todo-delete:hover { opacity: 1; color: var(--danger); }
+  .chat-input-wrap button:hover { opacity: 0.9; }
 
-  /* ── STATS ── */
-  .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .stat-item {
-    text-align: center; padding: 16px; border-radius: 12px;
-    background: var(--bg);
-  }
-  .stat-value { font-size: 1.8rem; font-weight: 800; }
-  .stat-value.accent { color: var(--accent); }
-  .stat-value.success { color: var(--success); }
-  .stat-value.warning { color: var(--warning); }
-  .stat-label { font-size: 0.8rem; color: var(--text-secondary); margin-top: 4px; }
-  .streak-bar {
-    display: flex; gap: 6px; justify-content: center; margin-top: 16px;
-  }
-  .streak-dot {
-    width: 32px; height: 32px; border-radius: 8px; background: var(--border);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 0.75rem; font-weight: 700;
-  }
-  .streak-dot.filled { background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #fff; }
-
-  /* ── AMBIENT SOUND ── */
-  .sound-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  @media (max-width: 500px) { .sound-grid { grid-template-columns: repeat(2, 1fr); } }
-  .sound-card {
-    padding: 16px 10px; border-radius: 12px; border: 2px solid var(--border);
-    background: var(--bg); cursor: pointer; text-align: center;
-    transition: all var(--transition); font-size: 0.85rem; font-weight: 600;
-  }
-  .sound-card:hover { border-color: var(--accent); }
-  .sound-card.playing {
-    border-color: var(--accent);
-    background: linear-gradient(135deg, rgba(102,126,234,0.1), rgba(118,75,162,0.1));
-  }
-  .sound-icon { font-size: 1.6rem; display: block; margin-bottom: 4px; }
-
-  /* ── MOTIVATION ── */
-  .quote-box {
-    text-align: center; padding: 20px;
-    background: linear-gradient(135deg, rgba(102,126,234,0.06), rgba(118,75,162,0.06));
-    border-radius: var(--radius); border: 1px solid var(--border);
-  }
-  .quote-text { font-size: 1.05rem; font-style: italic; line-height: 1.6; }
-  .quote-author { font-size: 0.85rem; color: var(--text-secondary); margin-top: 8px; }
-
-  /* ── FOOTER ── */
-  .footer {
-    text-align: center; padding: 20px; color: var(--text-secondary);
-    font-size: 0.8rem;
-  }
-
-  /* ── MODAL ── */
-  .modal-overlay {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5);
-    z-index: 200; justify-content: center; align-items: center;
-    backdrop-filter: blur(4px);
-  }
-  .modal-overlay.show { display: flex; }
-  .modal {
-    background: var(--card); border-radius: var(--radius); padding: 32px;
-    max-width: 420px; width: 90%; box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  /* ── POMODORO MINI ── */
+  .pomo-mini {
     text-align: center;
   }
-  .modal h3 { margin-bottom: 12px; font-size: 1.4rem; }
-  .modal p { color: var(--text-secondary); margin-bottom: 20px; line-height: 1.6; }
-  .big-emoji { font-size: 4rem; display: block; margin-bottom: 12px; }
+  .pomo-circle {
+    width: 140px; height: 140px; border-radius: 50%;
+    border: 8px solid var(--border);
+    margin: 0 auto 16px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .pomo-circle.running {
+    border-color: var(--primary);
+    border-top-color: var(--accent);
+    animation: spin 2s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .pomo-time { font-size: 2rem; font-weight: 800; font-variant-numeric: tabular-nums; }
+  .pomo-btn {
+    padding: 10px 28px; border-radius: 20px;
+    background: var(--primary); color: #fff; border: none;
+    font-weight: 700; cursor: pointer; font-size: 0.9rem;
+  }
+
+  /* ── SCENARIO CARDS ── */
+  .scenario-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px; margin-top: 40px;
+  }
+  .scenario-card {
+    background: var(--surface); border-radius: var(--radius-lg);
+    border: 1px solid var(--border); padding: 36px 28px;
+    text-align: center; transition: all var(--transition);
+    cursor: default;
+  }
+  .scenario-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .scenario-card .icon-circle {
+    width: 64px; height: 64px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px; font-size: 1.8rem;
+  }
+  .scenario-card:nth-child(1) .icon-circle { background: #fce7f3; }
+  .scenario-card:nth-child(2) .icon-circle { background: #e0e7ff; }
+  .scenario-card:nth-child(3) .icon-circle { background: #d1fae5; }
+
+  /* ── INITIATIVE / CALL TO ACTION ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--primary-dark), var(--primary), #4f46e5);
+    color: #fff; text-align: center;
+    padding: 100px 24px;
+    position: relative; overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+  .cta-content { position: relative; z-index: 2; max-width: 700px; margin: 0 auto; }
+  .cta-content h2 { color: #fff; margin-bottom: 16px; }
+  .cta-content p { color: rgba(255,255,255,0.85); font-size: 1.1rem; margin-bottom: 32px; }
+  .cta-content .btn-primary {
+    background: #fff;
+    color: var(--primary);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  }
+  .cta-content .btn-primary:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.3); }
+  .cta-stats {
+    display: flex; gap: 40px; justify-content: center;
+    margin-top: 48px; flex-wrap: wrap;
+  }
+  .cta-stat { text-align: center; }
+  .cta-stat .num { font-size: 2.2rem; font-weight: 900; }
+  .cta-stat .label { font-size: 0.85rem; opacity: 0.75; margin-top: 4px; }
+
+  /* ── TODO LIST MINI ── */
+  .todo-mini { max-width: 400px; }
+  .todo-mini-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 10px 14px; margin-bottom: 6px;
+    border-radius: 10px; background: #f8fafc;
+    font-size: 0.9rem;
+    cursor: pointer; transition: all var(--transition);
+  }
+  .todo-mini-item:hover { background: #f1f5f9; }
+  .todo-mini-item.done { opacity: 0.5; text-decoration: line-through; }
+  .todo-mini-check {
+    width: 18px; height: 18px; border-radius: 50%;
+    border: 2px solid var(--border); flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.6rem; transition: all var(--transition);
+  }
+  .todo-mini-item.done .todo-mini-check {
+    background: var(--emerald); border-color: var(--emerald); color: #fff;
+  }
+  .todo-mini-add {
+    display: flex; gap: 6px; margin-top: 12px;
+  }
+  .todo-mini-add input {
+    flex: 1; padding: 8px 14px; border-radius: 20px;
+    border: 2px solid var(--border); font-size: 0.85rem;
+    font-family: var(--font); outline: none;
+  }
+  .todo-mini-add input:focus { border-color: var(--primary); }
+  .todo-mini-add button {
+    padding: 8px 16px; border-radius: 20px;
+    background: var(--primary); color: #fff; border: none;
+    font-weight: 700; cursor: pointer;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1e293b; color: rgba(255,255,255,0.7);
+    text-align: center; padding: 40px 24px;
+    font-size: 0.85rem;
+  }
+  footer .footer-brand {
+    font-weight: 800; color: #fff; font-size: 1.1rem;
+    margin-bottom: 8px;
+  }
+
+  /* ── REVEAL ANIMATION ── */
+  .reveal {
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .feature-block { grid-template-columns: 1fr; gap: 32px; }
+    .feature-block.reverse { direction: ltr; }
+    .section { padding: 48px 20px; }
+    .cta-stats { gap: 20px; }
+  }
 
   /* ── SCROLLBAR ── */
   ::-webkit-scrollbar { width: 6px; }
   ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
 </style>
 </head>
-<body data-theme="light">
+<body>
 
-<!-- HEADER -->
-<header class="header">
-  <div class="logo">
-    <span class="logo-icon">🧠</span>
-    <span>智学空间 SmartStudy</span>
+<!-- ═══════════════ NAVIGATION ═══════════════ -->
+<nav id="navbar">
+  <div class="nav-logo">
+    <div class="dot"></div>
+    认知花园
   </div>
-  <div class="header-actions">
-    <button class="btn-icon" onclick="toggleTheme()" title="切换主题">🌓</button>
-    <button class="btn btn-primary" onclick="resetAll()">🔄 重置数据</button>
+  <ul class="nav-links">
+    <li><a href="#problem">痛点</a></li>
+    <li><a href="#concept">理念</a></li>
+    <li><a href="#features">功能</a></li>
+    <li><a href="#scenarios">场景</a></li>
+    <li><a href="#cta" class="nav-cta">加入我们</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero" id="hero">
+  <div class="hero-particles" id="heroParticles"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="ai-dot"></span> AI 驱动的知识生态系统
+    </div>
+    <h1>
+      用 <span class="gradient-text">AI</span> 构建<br>
+      你的第二大脑
+    </h1>
+    <p class="hero-subtitle">
+      认知花园是一个 AI 原生的知识管理平台。它不只是笔记工具——
+      而是能帮你把碎片信息转化为结构化知识、让灵感自然生长成体系的<strong>认知伙伴</strong>。
+    </p>
+    <div class="hero-actions">
+      <a href="#features" class="btn btn-primary">🔍 探索功能</a>
+      <a href="#cta" class="btn btn-outline">📖 了解更多</a>
+    </div>
   </div>
-</header>
+  <div class="hero-scroll" onclick="document.getElementById('problem').scrollIntoView({behavior:'smooth'})">
+    <span>往下探索</span>
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+</section>
 
-<!-- MAIN CONTAINER -->
-<div class="container">
+<!-- ═══════════════ PROBLEM ═══════════════ -->
+<section class="section" id="problem">
+  <div class="reveal">
+    <span class="section-label" style="background:#fee2e2;color:#dc2626;">🔴 问题洞察</span>
+    <h2>信息爆炸时代，<br>我们<u>不是</u>学得太少，而是<u>整理</u>得太少</h2>
+    <p class="text-muted" style="max-width:600px;margin-top:12px;">
+      每天都在收藏、划线、截图、记笔记——但到了要用的时候，却什么也找不到。
+      我们缺的不是学习资源，而是一个真正懂得<strong>如何组织知识</strong>的系统。
+    </p>
+  </div>
+  <div class="problem-grid">
+    <div class="problem-card reveal">
+      <span class="emoji">🌊</span>
+      <h4>信息碎片化</h4>
+      <p>知识散落在浏览器书签、微信收藏、本地文档里，彼此孤立，难以串联。</p>
+    </div>
+    <div class="problem-card reveal">
+      <span class="emoji">😰</span>
+      <h4>知识焦虑</h4>
+      <p>「收藏=就会了」的幻觉让我们囤积大量内容，却从未真正内化吸收。</p>
+    </div>
+    <div class="problem-card reveal">
+      <span class="emoji">🧱</span>
+      <h4>学科壁垒</h4>
+      <p>专业分工越来越细，但真正的创新往往发生在学科交叉的无人区。</p>
+    </div>
+    <div class="problem-card reveal">
+      <span class="emoji">💤</span>
+      <h4>遗忘曲线</h4>
+      <p>艾宾浩斯遗忘曲线不会说谎——没有间隔复习，24小时后只记得30%。</p>
+    </div>
+  </div>
+</section>
 
-  <!-- POMODORO TIMER -->
-  <div class="card pomodoro-section">
-    <div class="timer-circle-wrap">
-      <div class="timer-wrap">
-        <svg class="timer-svg" width="200" height="200" viewBox="0 0 200 200">
-          <defs>
-            <linearGradient id="timerGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#667eea"/>
-              <stop offset="100%" stop-color="#764ba2"/>
-            </linearGradient>
-          </defs>
-          <circle class="timer-bg" cx="100" cy="100" r="88"/>
-          <circle class="timer-progress" id="timerProgress" cx="100" cy="100" r="88"
-                  stroke-dasharray="552.92" stroke-dashoffset="0"/>
-        </svg>
-        <div class="timer-text">
-          <div class="timer-display" id="timerDisplay">25:00</div>
-          <div class="timer-label" id="timerLabel">准备专注</div>
+<!-- ═══════════════ CONCEPT ═══════════════ -->
+<section class="section-full concept-section" id="concept">
+  <div class="section reveal" style="text-align:center;">
+    <span class="section-label" style="background:#e0e7ff;color:#4f46e5;">💡 产品理念</span>
+    <h2>你的知识不是一座孤岛，<br>而是一座<strong class="gradient-text">互联共生的花园</strong></h2>
+    <p class="text-muted" style="max-width:600px;margin:16px auto 0;">
+      认知花园的核心理念：每一则笔记都是一颗种子，每一次关联都是一条根系，
+      每一次 AI 推荐都是一束阳光——在时间里，你的知识会自己生长成花园。
+    </p>
+    <div class="concept-visual">
+      <svg class="concept-canvas" id="conceptCanvas" viewBox="0 0 700 400"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FEATURES ═══════════════ -->
+<section class="section" id="features">
+  <div class="reveal" style="text-align:center;margin-bottom:48px;">
+    <span class="section-label" style="background:#ddd6fe;color:#7c3aed;">⚡ 核心功能</span>
+    <h2>三大支柱，重构你的学习方式</h2>
+  </div>
+
+  <!-- Feature 1: Knowledge Graph -->
+  <div class="feature-block reveal">
+    <div class="feature-text">
+      <h3>🌐 <span class="gradient-text">知识图谱</span> — 让关联自动浮现</h3>
+      <p>传统的文件夹层级结构限制了思维的宽度。认知花园用<strong>图数据库</strong>存储你的每一条笔记，AI 会自动发现知识点之间的隐藏关联，帮你建立跨学科、跨领域的思维连接。</p>
+      <ul class="feature-list">
+        <li><span class="check"></span> AI 自动识别笔记间的语义关联</li>
+        <li><span class="check"></span> 双向链接 + 可视化图谱，一目了然</li>
+        <li><span class="check"></span> 灵感漫步模式：沿图谱随机探索，发现惊喜</li>
+      </ul>
+    </div>
+    <div class="feature-demo" id="knowledgeGraphDemo">
+      <p style="font-weight:700;font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">🖱️ 点击节点查看关联展开</p>
+      <div class="graph-container" id="graphContainer"></div>
+    </div>
+  </div>
+
+  <!-- Feature 2: AI Garden Keeper -->
+  <div class="feature-block reverse reveal" style="margin-top:80px;">
+    <div class="feature-text">
+      <h3>🤖 <span class="gradient-text">花园管家 AI</span> — 你的私人知识策展人</h3>
+      <p>不只是聊天机器人。花园管家 AI 理解你整个知识库的上下文，能主动帮你<strong>整理、归类、提醒复习、甚至提出反常识的问题</strong>来激发你的深度思考。</p>
+      <ul class="feature-list">
+        <li><span class="check"></span> 自动标签和摘要生成</li>
+        <li><span class="check"></span> 智能间隔复习提醒（基于遗忘曲线）</li>
+        <li><span class="check"></span> 苏格拉底式提问，倒逼深度思考</li>
+      </ul>
+    </div>
+    <div class="feature-demo">
+      <p style="font-weight:700;font-size:0.85rem;color:var(--text-muted);margin-bottom:12px;">💬 试试和花园管家对话</p>
+      <div class="ai-chat">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-msg ai">👋 你好！我是你的花园管家。你可以问我任何学习相关的问题，或者让我帮你整理思路～</div>
+        </div>
+        <div class="chat-input-wrap">
+          <input id="chatInput" placeholder="比如：帮我梳理机器学习的知识框架..." onkeydown="if(event.key==='Enter')sendChat()">
+          <button onclick="sendChat()">发送</button>
         </div>
       </div>
-      <div class="timer-controls">
-        <button class="btn btn-primary" id="timerBtn" onclick="toggleTimer()">▶ 开始</button>
-        <button class="btn-icon" onclick="resetTimer()" title="重置">↺</button>
-      </div>
-    </div>
-
-    <div>
-      <div class="timer-presets">
-        <button class="preset active" data-min="25" data-label="专注" onclick="setPreset(25, '专注', this)">🍅 25分钟</button>
-        <button class="preset" data-min="5" data-label="短休息" onclick="setPreset(5, '短休息', this)">☕ 5分钟</button>
-        <button class="preset" data-min="15" data-label="长休息" onclick="setPreset(15, '长休息', this)">🌿 15分钟</button>
-        <button class="preset" data-min="45" data-label="深度专注" onclick="setPreset(45, '深度专注', this)">🚀 45分钟</button>
-      </div>
-      <div style="margin-top:20px;">
-        <div class="card-title"><span class="icon">📊</span> 今日统计</div>
-        <div style="display:flex;gap:16px;justify-content:space-around;">
-          <div class="session-info">
-            <div class="session-count" id="sessionCount">0</div>
-            <div class="session-label">完成番茄</div>
-          </div>
-          <div class="session-info">
-            <div class="session-count" id="totalMinutes">0</div>
-            <div class="session-label">专注分钟</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div>
-      <div class="card-title"><span class="icon">💬</span> 每日一言</div>
-      <div class="quote-box">
-        <div class="quote-text" id="quoteText">"学习不是填满一桶水，而是点燃一把火。"</div>
-        <div class="quote-author" id="quoteAuthor">— 叶芝</div>
-      </div>
     </div>
   </div>
 
-  <!-- TODO LIST -->
-  <div class="card">
-    <div class="card-title"><span class="icon">✅</span> 待办清单 <span style="font-weight:400;font-size:0.8rem;color:var(--text-secondary);" id="todoCount">(0)</span></div>
-    <div class="todo-input-wrap">
-      <input class="todo-input" id="todoInput" placeholder="添加新任务..." onkeydown="if(event.key==='Enter')addTodo()">
-      <select class="priority-select" id="prioritySelect">
-        <option value="high">🔴 高</option>
-        <option value="medium" selected>🟡 中</option>
-        <option value="low">🟢 低</option>
-      </select>
-      <button class="btn btn-primary" onclick="addTodo()">＋</button>
+  <!-- Feature 3: Pomodoro + Flow -->
+  <div class="feature-block reveal" style="margin-top:80px;">
+    <div class="feature-text">
+      <h3>⏱️ <span class="gradient-text">深度专注舱</span> — 沉浸式学习体验</h3>
+      <p>进入专注模式后，认知花园会屏蔽一切干扰，用<strong>番茄钟 + 白噪音 + 心流追踪</strong>帮你进入深度学习状态。学习结束后，自动生成专注报告。</p>
+      <ul class="feature-list">
+        <li><span class="check"></span> 可视化番茄钟 + 白噪音环境音</li>
+        <li><span class="check"></span> 每次专注后自动生成知识点总结</li>
+        <li><span class="check"></span> 专注数据可视化追踪</li>
+      </ul>
     </div>
-    <ul class="todo-list" id="todoList"></ul>
-  </div>
-
-  <!-- STATISTICS -->
-  <div class="card">
-    <div class="card-title"><span class="icon">📈</span> 学习仪表盘</div>
-    <div class="stats-grid">
-      <div class="stat-item">
-        <div class="stat-value accent" id="statStreak">0</div>
-        <div class="stat-label">🔥 连续学习天数</div>
+    <div class="feature-demo pomo-mini" id="pomoDemo">
+      <p style="font-weight:700;font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">⏱️ 体验番茄钟</p>
+      <div class="pomo-circle" id="pomoCircle">
+        <span class="pomo-time" id="pomoTime">25:00</span>
       </div>
-      <div class="stat-item">
-        <div class="stat-value success" id="statTasks">0</div>
-        <div class="stat-label">✅ 完成任务数</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-value warning" id="statPomos">0</div>
-        <div class="stat-label">🍅 累计番茄数</div>
-      </div>
-      <div class="stat-item">
-        <div class="stat-value" id="statHours">0h</div>
-        <div class="stat-label">⏰ 累计学习时长</div>
-      </div>
-    </div>
-    <div style="margin-top:16px;">
-      <div style="font-size:0.85rem;color:var(--text-secondary);margin-bottom:8px;">📅 近7天打卡</div>
-      <div class="streak-bar" id="streakBar"></div>
+      <button class="pomo-btn" id="pomoBtn" onclick="togglePomo()">▶ 开始专注</button>
+      <p style="font-size:0.8rem;color:var(--text-muted);margin-top:8px;" id="pomoLabel">点击开始一个番茄钟</p>
     </div>
   </div>
+</section>
 
-  <!-- AMBIENT SOUND -->
-  <div class="card">
-    <div class="card-title"><span class="icon">🎵</span> 背景白噪音</div>
-    <div class="sound-grid" id="soundGrid">
-      <div class="sound-card" data-sound="rain" onclick="toggleSound('rain', this)">
-        <span class="sound-icon">🌧️</span>雨声
-      </div>
-      <div class="sound-card" data-sound="forest" onclick="toggleSound('forest', this)">
-        <span class="sound-icon">🌲</span>森林
-      </div>
-      <div class="sound-card" data-sound="cafe" onclick="toggleSound('cafe', this)">
-        <span class="sound-icon">☕</span>咖啡厅
-      </div>
-      <div class="sound-card" data-sound="ocean" onclick="toggleSound('ocean', this)">
-        <span class="sound-icon">🌊</span>海浪
-      </div>
-      <div class="sound-card" data-sound="fire" onclick="toggleSound('fire', this)">
-        <span class="sound-icon">🔥</span>壁炉
-      </div>
-      <div class="sound-card" data-sound="none" onclick="stopAllSounds()">
-        <span class="sound-icon">🔇</span>静音
-      </div>
+<!-- ═══════════════ SCENARIOS ═══════════════ -->
+<section class="section" id="scenarios">
+  <div class="reveal" style="text-align:center;margin-bottom:40px;">
+    <span class="section-label" style="background:#d1fae5;color:#059669;">🎯 应用场景</span>
+    <h2>不止于笔记，而是全场景的学习伴侣</h2>
+  </div>
+  <div class="scenario-grid">
+    <div class="scenario-card reveal">
+      <div class="icon-circle">🎓</div>
+      <h3>学生备考</h3>
+      <p>自动将课程内容构建成知识图谱，AI 识别薄弱环节，智能推送针对性复习材料。告别死记硬背。</p>
     </div>
-    <div style="margin-top:12px;font-size:0.8rem;color:var(--text-secondary);text-align:center;">
-      💡 点击卡片播放/切换白噪音，帮助你保持专注
+    <div class="scenario-card reveal">
+      <div class="icon-circle">💼</div>
+      <h3>职场充电</h3>
+      <p>阅读的专业文章自动归档，AI 帮你提炼核心观点并关联到已有知识，让碎片阅读真正产生价值。</p>
+    </div>
+    <div class="scenario-card reveal">
+      <div class="icon-circle">🎨</div>
+      <h3>创意写作</h3>
+      <p>灵感碎片不再丢失。认知花园帮你连接看似无关的想法，AI 在你卡壳时提供跨领域的灵感火花。</p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- COMPLETION MODAL -->
-<div class="modal-overlay" id="completionModal">
-  <div class="modal">
-    <span class="big-emoji">🎉</span>
-    <h3 id="modalTitle">太棒了！</h3>
-    <p id="modalMsg">你完成了一个番茄钟！坚持下去，你会越来越优秀！</p>
-    <button class="btn btn-primary" onclick="closeModal()" style="margin:0 auto;">👍 继续加油</button>
+<!-- ═══════════════ INTERACTIVE: TODO ═══════════════ -->
+<section class="section">
+  <div class="reveal" style="display:flex;gap:40px;flex-wrap:wrap;align-items:flex-start;">
+    <div style="flex:1;min-width:280px;">
+      <h3>📝 立即体验：知识种子收集器</h3>
+      <p class="text-muted" style="margin-top:8px;">
+        这是认知花园的最小原型——把你今天学到的新概念当作「种子」种下来。
+      </p>
+    </div>
+    <div class="feature-demo todo-mini" style="flex:1;min-width:300px;">
+      <p style="font-weight:700;font-size:0.85rem;margin-bottom:10px;">🌱 我的知识种子</p>
+      <div id="seedList">
+        <div class="todo-mini-item"><div class="todo-mini-check"></div>认知负荷理论</div>
+        <div class="todo-mini-item"><div class="todo-mini-check"></div>费曼学习法</div>
+        <div class="todo-mini-item done"><div class="todo-mini-check">✓</div>间隔重复系统</div>
+      </div>
+      <div class="todo-mini-add">
+        <input id="seedInput" placeholder="种下一颗知识种子..." onkeydown="if(event.key==='Enter')addSeed()">
+        <button onclick="addSeed()">🌱</button>
+      </div>
+    </div>
   </div>
-</div>
+</section>
 
-<footer class="footer">
-  🧠 智学空间 SmartStudy — 用 AI 思维打造高效学习体验 · 2026
+<!-- ═══════════════ INITIATIVE / CTA ═══════════════ -->
+<section class="cta-section" id="cta">
+  <div class="cta-content reveal">
+    <h2>让 AI 成为你的认知杠杆</h2>
+    <p>
+      我们正在经历一场深刻的学习革命。AI不是要来替代人的思考，而是要<strong>放大</strong>每一个人的认知能力。<br>
+      加入认知花园，和我们一起探索 AI 时代知识管理的新范式。
+    </p>
+    <p style="font-size:0.95rem;opacity:0.8;margin-top:-16px;margin-bottom:24px;">
+      🏆 本项目正在参加 <strong>TRAE AI 创造力大赛</strong>「学习工作」赛道
+    </p>
+    <a href="https://www.trae.cn/ai-creativity" target="_blank" class="btn btn-primary" style="font-size:1.05rem;padding:16px 36px;">
+      🌟 了解更多 AI 创造大赛
+    </a>
+    <div class="cta-stats">
+      <div class="cta-stat">
+        <div class="num" id="countUsers">12,847</div>
+        <div class="label">学习者已加入</div>
+      </div>
+      <div class="cta-stat">
+        <div class="num" id="countNotes">1,024,391</div>
+        <div class="label">知识种子已种下</div>
+      </div>
+      <div class="cta-stat">
+        <div class="num" id="countLinks">8,293,456</div>
+        <div class="label">智能关联已建立</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div class="footer-brand">🌿 认知花园 Cognition Garden</div>
+  <p>AI 驱动的知识生态系统 · TRAE AI 创造力大赛参赛作品 · 2026</p>
+  <p style="margin-top:8px;">世界很大，放手去造 🚀</p>
 </footer>
 
+<!-- ═══════════════ SCRIPTS ═══════════════ -->
 <script>
-// ═══════════════════════════════════════
-//  STATE
-// ═══════════════════════════════════════
-const STATE = {
-  timerMinutes: 25,
-  timerLabel: '专注',
-  timerSecondsLeft: 25 * 60,
-  timerRunning: false,
-  timerInterval: null,
-  sessionsToday: 0,
-  totalMinutesToday: 0,
-  todos: [],
-  stats: {
-    streak: 0,
-    tasksCompleted: 0,
-    totalPomos: 0,
-    totalHours: 0,
-    dailyLog: {} // { '2026-06-27': pomos }
-  },
-  currentSound: null,
-  audioContext: null,
-  noiseNode: null,
-  noiseGain: null
-};
-
-// ═══════════════════════════════════════
-//  INIT
-// ═══════════════════════════════════════
-function init() {
-  loadState();
-  updateTimerDisplay();
-  renderTodos();
-  renderStats();
-  renderStreakBar();
-  updatePomodoroStats();
-  loadDailyQuote();
-}
-
-function loadState() {
-  const saved = JSON.parse(localStorage.getItem('smartstudy-state') || 'null');
-  if (saved) {
-    STATE.sessionsToday = saved.sessionsToday || 0;
-    STATE.totalMinutesToday = saved.totalMinutesToday || 0;
-    STATE.todos = saved.todos || [];
-    STATE.stats = saved.stats || STATE.stats;
-    STATE.timerMinutes = saved.timerMinutes || 25;
-    STATE.timerLabel = saved.timerLabel || '专注';
-    STATE.timerSecondsLeft = STATE.timerMinutes * 60;
-    STATE.timerRunning = false;
-    // Check if it's a new day
-    const today = getToday();
-    if (!STATE.stats.dailyLog[today]) {
-      STATE.sessionsToday = 0;
-      STATE.totalMinutesToday = 0;
-      STATE.stats.dailyLog[today] = 0;
-    }
-  } else {
-    STATE.stats.dailyLog[getToday()] = 0;
-  }
-}
-
-function saveState() {
-  const toSave = {
-    sessionsToday: STATE.sessionsToday,
-    totalMinutesToday: STATE.totalMinutesToday,
-    todos: STATE.todos,
-    stats: STATE.stats,
-    timerMinutes: STATE.timerMinutes,
-    timerLabel: STATE.timerLabel
-  };
-  localStorage.setItem('smartstudy-state', JSON.stringify(toSave));
-}
-
-function getToday() {
-  return new Date().toISOString().split('T')[0];
-}
-
-// ═══════════════════════════════════════
-//  POMODORO TIMER
-// ═══════════════════════════════════════
-function updateTimerDisplay() {
-  const m = Math.floor(STATE.timerSecondsLeft / 60);
-  const s = STATE.timerSecondsLeft % 60;
-  document.getElementById('timerDisplay').textContent =
-    String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
-  document.getElementById('timerLabel').textContent =
-    STATE.timerRunning ? `${STATE.timerLabel}中...` : `准备${STATE.timerLabel}`;
-
-  const total = STATE.timerMinutes * 60;
-  const progress = STATE.timerSecondsLeft / total;
-  const circumference = 2 * Math.PI * 88; // ~552.92
-  const offset = circumference * (1 - progress);
-  document.getElementById('timerProgress').style.strokeDashoffset = offset;
-}
-
-function toggleTimer() {
-  if (STATE.timerRunning) {
-    pauseTimer();
-  } else {
-    startTimer();
-  }
-}
-
-function startTimer() {
-  STATE.timerRunning = true;
-  document.getElementById('timerBtn').textContent = '⏸ 暂停';
-  document.getElementById('timerBtn').style.background = '#fc8181';
-  STATE.timerInterval = setInterval(() => {
-    STATE.timerSecondsLeft--;
-    updateTimerDisplay();
-    if (STATE.timerSecondsLeft <= 0) {
-      completeSession();
-    }
-  }, 1000);
-}
-
-function pauseTimer() {
-  STATE.timerRunning = false;
-  document.getElementById('timerBtn').textContent = '▶ 开始';
-  document.getElementById('timerBtn').style.background = '';
-  clearInterval(STATE.timerInterval);
-}
-
-function resetTimer() {
-  pauseTimer();
-  STATE.timerSecondsLeft = STATE.timerMinutes * 60;
-  updateTimerDisplay();
-}
-
-function setPreset(minutes, label, el) {
-  pauseTimer();
-  STATE.timerMinutes = minutes;
-  STATE.timerLabel = label;
-  STATE.timerSecondsLeft = minutes * 60;
-  updateTimerDisplay();
-  document.querySelectorAll('.preset').forEach(p => p.classList.remove('active'));
-  el.classList.add('active');
-  saveState();
-}
-
-function completeSession() {
-  pauseTimer();
-  STATE.timerSecondsLeft = STATE.timerMinutes * 60;
-  updateTimerDisplay();
-  STATE.sessionsToday++;
-  STATE.totalMinutesToday += STATE.timerMinutes;
-  STATE.stats.totalPomos++;
-  STATE.stats.totalHours += STATE.timerMinutes / 60;
-  // Update daily log
-  const today = getToday();
-  STATE.stats.dailyLog[today] = (STATE.stats.dailyLog[today] || 0) + 1;
-  // Check streak
-  updateStreak();
-  updatePomodoroStats();
-  renderStats();
-  renderStreakBar();
-  saveState();
-  // Show modal
-  const messages = [
-    '每一次专注，都是在为未来积蓄力量！',
-    '你又完成了一个番茄钟，距离目标更近了一步！',
-    '坚持下去，优秀是一种习惯！',
-    '专注的时光不会白费，它在默默塑造着你。'
-  ];
-  document.getElementById('modalMsg').textContent = messages[Math.floor(Math.random() * messages.length)];
-  document.getElementById('completionModal').classList.add('show');
-  playCompletionSound();
-}
-
-function updatePomodoroStats() {
-  document.getElementById('sessionCount').textContent = STATE.sessionsToday;
-  document.getElementById('totalMinutes').textContent = STATE.totalMinutesToday;
-}
-
-function closeModal() {
-  document.getElementById('completionModal').classList.remove('show');
-}
-
-function playCompletionSound() {
-  try {
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const notes = [523.25, 659.25, 783.99, 1046.50]; // C5 E5 G5 C6
-    notes.forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.value = freq;
-      gain.gain.value = 0.15;
-      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4 + i * 0.12);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(ctx.currentTime + i * 0.12);
-      osc.stop(ctx.currentTime + 0.4 + i * 0.12);
-    });
-  } catch(e) { /* ignore */ }
-}
-
-// ═══════════════════════════════════════
-//  TODO LIST
-// ═══════════════════════════════════════
-function addTodo() {
-  const input = document.getElementById('todoInput');
-  const priority = document.getElementById('prioritySelect').value;
-  const text = input.value.trim();
-  if (!text) return;
-  STATE.todos.unshift({
-    id: Date.now(),
-    text,
-    priority,
-    done: false,
-    createdAt: new Date().toISOString()
-  });
-  input.value = '';
-  renderTodos();
-  saveState();
-}
-
-function toggleTodo(id) {
-  const todo = STATE.todos.find(t => t.id === id);
-  if (!todo) return;
-  todo.done = !todo.done;
-  if (todo.done) STATE.stats.tasksCompleted++;
-  else STATE.stats.tasksCompleted = Math.max(0, STATE.stats.tasksCompleted - 1);
-  renderTodos();
-  renderStats();
-  saveState();
-}
-
-function deleteTodo(id) {
-  const todo = STATE.todos.find(t => t.id === id);
-  STATE.todos = STATE.todos.filter(t => t.id !== id);
-  if (todo && todo.done) STATE.stats.tasksCompleted = Math.max(0, STATE.stats.tasksCompleted - 1);
-  renderTodos();
-  renderStats();
-  saveState();
-}
-
-function renderTodos() {
-  const list = document.getElementById('todoList');
-  const active = STATE.todos.filter(t => !t.done);
-  const completed = STATE.todos.filter(t => t.done);
-  document.getElementById('todoCount').textContent = `(${active.length})`;
-
-  // Sort: active first, then completed
-  const sorted = [...active, ...completed];
-
-  list.innerHTML = sorted.map(t => `
-    <li class="todo-item ${t.done ? 'done' : ''}">
-      <div class="todo-check" onclick="toggleTodo(${t.id})"></div>
-      <span class="todo-priority priority-${t.priority}"></span>
-      <span class="todo-text">${escapeHtml(t.text)}</span>
-      <button class="todo-delete" onclick="deleteTodo(${t.id})">✕</button>
-    </li>
-  `).join('') || '<div style="text-align:center;color:var(--text-secondary);padding:40px;">📝 还没有任务，添加一个吧！</div>';
-}
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
-}
-
-// ═══════════════════════════════════════
-//  STATISTICS & STREAK
-// ═══════════════════════════════════════
-function updateStreak() {
-  const today = new Date();
-  let streak = 0;
-  for (let i = 0; i < 365; i++) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const key = d.toISOString().split('T')[0];
-    if (STATE.stats.dailyLog[key] && STATE.stats.dailyLog[key] > 0) {
-      streak++;
-    } else if (i === 0) {
-      // Today, even if 0, we check yesterday
-      continue;
-    } else {
-      break;
-    }
-  }
-  // If today has no sessions yet, we look from yesterday
-  if (STATE.stats.dailyLog[getToday()] === 0) {
-    streak = 0;
-    for (let i = 1; i < 365; i++) {
-      const d = new Date(today);
-      d.setDate(d.getDate() - i);
-      const key = d.toISOString().split('T')[0];
-      if (STATE.stats.dailyLog[key] && STATE.stats.dailyLog[key] > 0) {
-        streak++;
-      } else break;
-    }
-  }
-  STATE.stats.streak = streak;
-}
-
-function renderStats() {
-  document.getElementById('statStreak').textContent = STATE.stats.streak;
-  document.getElementById('statTasks').textContent = STATE.stats.tasksCompleted;
-  document.getElementById('statPomos').textContent = STATE.stats.totalPomos;
-  document.getElementById('statHours').textContent = STATE.stats.totalHours.toFixed(1) + 'h';
-}
-
-function renderStreakBar() {
-  const bar = document.getElementById('streakBar');
-  const days = ['日','一','二','三','四','五','六'];
-  const today = new Date();
-  let html = '';
-  for (let i = 6; i >= 0; i--) {
-    const d = new Date(today);
-    d.setDate(d.getDate() - i);
-    const key = d.toISOString().split('T')[0];
-    const count = STATE.stats.dailyLog[key] || 0;
-    const filled = count > 0 ? 'filled' : '';
-    html += `<div class="streak-dot ${filled}" title="${key}: ${count}个番茄">${days[d.getDay()]}</div>`;
-  }
-  bar.innerHTML = html;
-}
-
-// ═══════════════════════════════════════
-//  AMBIENT SOUNDS (Procedural)
-// ═══════════════════════════════════════
-function initAudio() {
-  if (!STATE.audioContext) {
-    STATE.audioContext = new (window.AudioContext || window.webkitAudioContext)();
-  }
-}
-
-function toggleSound(type, el) {
-  if (STATE.currentSound === type) {
-    stopAllSounds();
-    return;
-  }
-  stopAllSounds();
-  if (type === 'none') return;
-  initAudio();
-  STATE.currentSound = type;
-  document.querySelectorAll('.sound-card').forEach(c => c.classList.remove('playing'));
-  el.classList.add('playing');
-
-  const ctx = STATE.audioContext;
-  const masterGain = ctx.createGain();
-  masterGain.gain.value = 0.08;
-  masterGain.connect(ctx.destination);
-  STATE.noiseGain = masterGain;
-
-  switch(type) {
-    case 'rain':
-      playRain(ctx, masterGain);
-      break;
-    case 'forest':
-      playForest(ctx, masterGain);
-      break;
-    case 'cafe':
-      playCafe(ctx, masterGain);
-      break;
-    case 'ocean':
-      playOcean(ctx, masterGain);
-      break;
-    case 'fire':
-      playFire(ctx, masterGain);
-      break;
-  }
-}
-
-function playRain(ctx, gain) {
-  // Create noise buffer
-  const bufferSize = ctx.sampleRate * 2;
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.value = 800;
-  filter.Q.value = 0.5;
-
-  const filter2 = ctx.createBiquadFilter();
-  filter2.type = 'highpass';
-  filter2.frequency.value = 200;
-
-  // Create sporadic raindrop sounds
-  const dropGain = ctx.createGain();
-  dropGain.gain.value = 0;
-
-  noise.connect(filter2);
-  filter2.connect(filter);
-  filter.connect(gain);
-
-  // Simulate individual drops with noise bursts
-  function scheduleDrops() {
-    if (STATE.currentSound !== 'rain') return;
-    const now = ctx.currentTime;
-    const interval = 0.05 + Math.random() * 0.2;
-    const dropFilter = ctx.createBiquadFilter();
-    dropFilter.type = 'bandpass';
-    dropFilter.frequency.value = 2000 + Math.random() * 3000;
-    dropFilter.Q.value = 2;
-    const dropG = ctx.createGain();
-    dropG.gain.setValueAtTime(0, now);
-    dropG.gain.linearRampToValueAtTime(Math.random() * 0.1, now + 0.01);
-    dropG.gain.exponentialRampToValueAtTime(0.001, now + 0.15);
-
-    const dropNoise = ctx.createBufferSource();
-    const dropBuf = ctx.createBuffer(1, ctx.sampleRate * 0.15, ctx.sampleRate);
-    const d = dropBuf.getChannelData(0);
-    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    dropNoise.buffer = dropBuf;
-    dropNoise.connect(dropFilter);
-    dropFilter.connect(dropG);
-    dropG.connect(gain);
-    dropNoise.start(now);
-    dropNoise.stop(now + 0.15);
-    setTimeout(scheduleDrops, interval * 1000);
-  }
-
-  noise.start();
-  STATE.noiseNode = noise;
-  scheduleDrops();
-}
-
-function playForest(ctx, gain) {
-  const bufferSize = ctx.sampleRate * 2;
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'bandpass';
-  filter.frequency.value = 2000;
-  filter.Q.value = 0.8;
-
-  const lfo = ctx.createOscillator();
-  lfo.frequency.value = 0.15;
-  const lfoGain = ctx.createGain();
-  lfoGain.gain.value = 800;
-  lfo.connect(lfoGain);
-  lfoGain.connect(filter.frequency);
-  lfo.start();
-
-  noise.connect(filter);
-  filter.connect(gain);
-  noise.start();
-  STATE.noiseNode = noise;
-
-  // Chirp sounds
-  function chirp() {
-    if (STATE.currentSound !== 'forest') return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    osc.type = 'sine';
-    const f = 800 + Math.random() * 2000;
-    osc.frequency.setValueAtTime(f, now);
-    osc.frequency.linearRampToValueAtTime(f * 1.3, now + 0.08);
-    osc.frequency.linearRampToValueAtTime(f * 0.9, now + 0.15);
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0, now);
-    g.gain.linearRampToValueAtTime(0.03, now + 0.02);
-    g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-    osc.connect(g);
-    g.connect(gain);
-    osc.start(now);
-    osc.stop(now + 0.2);
-    setTimeout(chirp, 2000 + Math.random() * 6000);
-  }
-  chirp();
-}
-
-function playCafe(ctx, gain) {
-  const bufferSize = ctx.sampleRate * 3;
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * 0.3;
-  }
-
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 1500;
-
-  const lfo = ctx.createOscillator();
-  lfo.frequency.value = 0.02;
-  const lfoGain = ctx.createGain();
-  lfoGain.gain.value = 500;
-  lfo.connect(lfoGain);
-  lfoGain.connect(filter.frequency);
-  lfo.start();
-
-  noise.connect(filter);
-  filter.connect(gain);
-  noise.start();
-  STATE.noiseNode = noise;
-}
-
-function playOcean(ctx, gain) {
-  const bufferSize = ctx.sampleRate * 4;
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = (Math.random() * 2 - 1) * 0.4;
-  }
-
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 600;
-
-  // LFO for wave-like rhythm
-  const lfo = ctx.createOscillator();
-  lfo.frequency.value = 0.1;
-  const lfoGain = ctx.createGain();
-  lfoGain.gain.value = 0.04;
-  lfo.connect(lfoGain);
-  const lfo2 = ctx.createOscillator();
-  lfo2.frequency.value = 0.08;
-  const lfoGain2 = ctx.createGain();
-  lfoGain2.gain.value = 300;
-  lfo2.connect(lfoGain2);
-  lfoGain2.connect(filter.frequency);
-  lfo.start();
-  lfo2.start();
-
-  noise.connect(filter);
-  filter.connect(gain);
-  lfoGain.connect(gain.gain);
-  noise.start();
-  STATE.noiseNode = noise;
-}
-
-function playFire(ctx, gain) {
-  const bufferSize = ctx.sampleRate * 2;
-  const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-  const data = buffer.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    data[i] = Math.random() * 2 - 1;
-  }
-
-  const noise = ctx.createBufferSource();
-  noise.buffer = buffer;
-  noise.loop = true;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 400;
-
-  // Crackle with LFO
-  const lfo = ctx.createOscillator();
-  lfo.frequency.value = 3;
-  const lfoGain = ctx.createGain();
-  lfoGain.gain.value = 0.04;
-  lfo.connect(lfoGain);
-
-  noise.connect(filter);
-  filter.connect(gain);
-  lfoGain.connect(gain.gain);
-  lfo.start();
-  noise.start();
-  STATE.noiseNode = noise;
-}
-
-function stopAllSounds() {
-  if (STATE.noiseNode) {
-    try { STATE.noiseNode.stop(); } catch(e) {}
-    STATE.noiseNode = null;
-  }
-  if (STATE.audioContext) {
-    STATE.audioContext.close();
-    STATE.audioContext = null;
-  }
-  STATE.noiseGain = null;
-  STATE.currentSound = null;
-  document.querySelectorAll('.sound-card').forEach(c => c.classList.remove('playing'));
-}
-
-// ═══════════════════════════════════════
-//  QUOTES
-// ═══════════════════════════════════════
-const QUOTES = [
-  { text: '学习不是填满一桶水，而是点燃一把火。', author: '叶芝' },
-  { text: '唯一阻止你实现梦想的人，就是你自己。', author: '佚名' },
-  { text: '成功不是最终的，失败也不是致命的：重要的是继续前进的勇气。', author: '丘吉尔' },
-  { text: '知识的投资，永远能获得最好的回报。', author: '富兰克林' },
-  { text: '不要等待机会，而是创造机会。', author: '培根' },
-  { text: '你花在玫瑰上的时间，才让你的玫瑰如此重要。', author: '小王子' },
-  { text: '专注是通往卓越的唯一途径。', author: '卡尔·纽波特' },
-  { text: '每一个伟大的成就，都始于一个勇敢的开始。', author: '亚里士多德' },
-  { text: '时间是最公平的，每个人每天都是24小时。', author: '佚名' },
-  { text: '学而不思则罔，思而不学则殆。', author: '孔子' },
-  { text: '千里之行，始于足下。', author: '老子' },
-  { text: '今天不想学，所以才要学。这才是学习者的思维方式。', author: '村上春树' }
-];
-
-function loadDailyQuote() {
-  const idx = new Date().getDate() % QUOTES.length;
-  const quote = QUOTES[idx];
-  document.getElementById('quoteText').textContent = `"${quote.text}"`;
-  document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
-}
-
-// ═══════════════════════════════════════
-//  THEME & UTILS
-// ═══════════════════════════════════════
-function toggleTheme() {
-  const body = document.body;
-  const current = body.getAttribute('data-theme');
-  const next = current === 'dark' ? 'light' : 'dark';
-  body.setAttribute('data-theme', next);
-  localStorage.setItem('smartstudy-theme', next);
-}
-
-function resetAll() {
-  if (confirm('确定要清除所有数据吗？（包括待办事项、番茄记录和学习统计）此操作不可撤销！')) {
-    localStorage.removeItem('smartstudy-state');
-    STATE.sessionsToday = 0;
-    STATE.totalMinutesToday = 0;
-    STATE.todos = [];
-    STATE.stats = {
-      streak: 0,
-      tasksCompleted: 0,
-      totalPomos: 0,
-      totalHours: 0,
-      dailyLog: {}
-    };
-    STATE.stats.dailyLog[getToday()] = 0;
-    STATE.timerMinutes = 25;
-    STATE.timerLabel = '专注';
-    STATE.timerSecondsLeft = 25 * 60;
-    STATE.timerRunning = false;
-    clearInterval(STATE.timerInterval);
-    updateTimerDisplay();
-    renderTodos();
-    renderStats();
-    renderStreakBar();
-    updatePomodoroStats();
-    saveState();
-  }
-}
-
-// Load saved theme
+// ═══════════ HERO PARTICLES ═══════════
 (function() {
-  const saved = localStorage.getItem('smartstudy-theme');
-  if (saved) document.body.setAttribute('data-theme', saved);
+  const container = document.getElementById('heroParticles');
+  const colors = ['#7c3aed','#a78bfa','#06b6d4','#67e8f9','#c4b5fd','#818cf8','#22d3ee'];
+  for (let i = 0; i < 45; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = 3 + Math.random() * 10;
+    p.style.width = size + 'px';
+    p.style.height = size + 'px';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.background = colors[Math.floor(Math.random() * colors.length)];
+    p.style.animationDuration = 8 + Math.random() * 18 + 's';
+    p.style.animationDelay = Math.random() * 10 + 's';
+    container.appendChild(p);
+  }
 })();
 
-// Initialize on load
-init();
+// ═══════════ SCROLL REVEAL ═══════════
+(function() {
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+})();
 
-// Warn before close during timer
-window.addEventListener('beforeunload', (e) => {
-  if (STATE.timerRunning) {
-    e.preventDefault();
-    e.returnValue = '番茄钟还在运行中，确定要离开吗？';
-  }
+// ═══════════ NAV SCROLL ═══════════
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 20);
 });
+
+// ═══════════ CONCEPT CANVAS ═══════════
+(function() {
+  const svg = document.getElementById('conceptCanvas');
+  if (!svg) return;
+
+  // Central "seed" node
+  const cx = 350, cy = 200;
+
+  // Draw branches
+  const branches = [
+    { x: 100, y: 120, label: '认知科学', color: '#7c3aed' },
+    { x: 580, y: 100, label: '机器学习', color: '#06b6d4' },
+    { x: 80, y: 320, label: '设计思维', color: '#f43f5e' },
+    { x: 600, y: 300, label: '哲学思辨', color: '#f59e0b' },
+    { x: 280, y: 60, label: '写作表达', color: '#10b981' },
+    { x: 450, y: 340, label: '数据科学', color: '#8b5cf6' },
+  ];
+
+  // Lines from center to each branch
+  branches.forEach(b => {
+    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+    line.setAttribute('x1', cx); line.setAttribute('y1', cy);
+    line.setAttribute('x2', b.x); line.setAttribute('y2', b.y);
+    line.setAttribute('stroke', '#e2e8f0');
+    line.setAttribute('stroke-width', '2');
+    line.setAttribute('stroke-dasharray', '6,4');
+    svg.appendChild(line);
+  });
+
+  // Center node
+  const center = document.createElementNS('http://www.w3.org/2000/svg','circle');
+  center.setAttribute('cx', cx); center.setAttribute('cy', cy);
+  center.setAttribute('r', '36');
+  center.setAttribute('fill', '#7c3aed');
+  center.setAttribute('opacity', '0.9');
+  svg.appendChild(center);
+
+  const centerText = document.createElementNS('http://www.w3.org/2000/svg','text');
+  centerText.setAttribute('x', cx); centerText.setAttribute('y', cy + 6);
+  centerText.setAttribute('text-anchor', 'middle');
+  centerText.setAttribute('fill', '#fff');
+  centerText.setAttribute('font-size', '14');
+  centerText.setAttribute('font-weight', '700');
+  centerText.setAttribute('font-family', 'sans-serif');
+  centerText.textContent = '认知';
+  svg.appendChild(centerText);
+
+  // Branch nodes
+  branches.forEach((b, i) => {
+    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle.setAttribute('cx', b.x); circle.setAttribute('cy', b.y);
+    circle.setAttribute('r', '20');
+    circle.setAttribute('fill', b.color);
+    circle.setAttribute('opacity', '0.15');
+    svg.appendChild(circle);
+
+    const circle2 = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    circle2.setAttribute('cx', b.x); circle2.setAttribute('cy', b.y);
+    circle2.setAttribute('r', '8');
+    circle2.setAttribute('fill', b.color);
+    svg.appendChild(circle2);
+
+    // Animate: slowly pulse
+    const anim = document.createElementNS('http://www.w3.org/2000/svg','animate');
+    anim.setAttribute('attributeName','r');
+    anim.setAttribute('values','8;14;8');
+    anim.setAttribute('dur', 3 + i * 0.5 + 's');
+    anim.setAttribute('repeatCount','indefinite');
+    circle2.appendChild(anim);
+
+    const text = document.createElementNS('http://www.w3.org/2000/svg','text');
+    text.setAttribute('x', b.x); text.setAttribute('y', b.y - 18);
+    text.setAttribute('text-anchor', 'middle');
+    text.setAttribute('fill', '#334155');
+    text.setAttribute('font-size', '11');
+    text.setAttribute('font-weight', '600');
+    text.setAttribute('font-family', 'sans-serif');
+    text.textContent = b.label;
+    svg.appendChild(text);
+  });
+
+  // Connection lines between branches (cross-connections)
+  for (let i = 0; i < branches.length; i++) {
+    for (let j = i + 1; j < branches.length; j++) {
+      if (Math.random() > 0.55) {
+        const line = document.createElementNS('http://www.w3.org/2000/svg','line');
+        line.setAttribute('x1', branches[i].x); line.setAttribute('y1', branches[i].y);
+        line.setAttribute('x2', branches[j].x); line.setAttribute('y2', branches[j].y);
+        line.setAttribute('stroke', '#e2e8f0');
+        line.setAttribute('stroke-width', '1');
+        line.setAttribute('opacity', '0.4');
+        svg.insertBefore(line, svg.firstChild);
+      }
+    }
+  }
+})();
+
+// ═══════════ KNOWLEDGE GRAPH DEMO ═══════════
+(function() {
+  const container = document.getElementById('graphContainer');
+  if (!container) return;
+
+  const nodes = [
+    { id: 'center', label: '🧠 认知花园', x: 45, y: 50, isCenter: true },
+    { id: 'n1', label: '知识图谱', x: 12, y: 15 },
+    { id: 'n2', label: 'AI 管家', x: 78, y: 12 },
+    { id: 'n3', label: '专注模式', x: 5, y: 78 },
+    { id: 'n4', label: '间隔复习', x: 85, y: 75 },
+    { id: 'n5', label: '灵感漫步', x: 30, y: 85 },
+    { id: 'n6', label: '跨学科连接', x: 70, y: 30 },
+  ];
+
+  // Draw lines
+  const connections = [
+    ['center','n1'],['center','n2'],['center','n3'],['center','n4'],
+    ['n1','n5'],['n2','n6'],['n4','n3'],['n5','n6'],['n1','n6'],
+  ];
+
+  connections.forEach(([a,b]) => {
+    const na = nodes.find(n => n.id === a);
+    const nb = nodes.find(n => n.id === b);
+    const line = document.createElement('div');
+    line.className = 'graph-line';
+    const x1 = na.x, y1 = na.y, x2 = nb.x, y2 = nb.y;
+    const dx = x2 - x1, dy = y2 - y1;
+    const len = Math.sqrt(dx*dx + dy*dy);
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI;
+    line.style.width = len + '%';
+    line.style.left = x1 + '%';
+    line.style.top = y1 + '%';
+    line.style.transform = `rotate(${angle}deg)`;
+    container.appendChild(line);
+  });
+
+  // Draw nodes
+  nodes.forEach(n => {
+    const el = document.createElement('div');
+    el.className = 'graph-node' + (n.isCenter ? ' center' : '');
+    el.textContent = n.label;
+    el.style.left = n.x + '%';
+    el.style.top = n.y + '%';
+    el.style.transform = 'translate(-50%, -50%)';
+    el.addEventListener('click', () => {
+      // Highlight connected lines
+      const connected = connections.filter(c => c[0] === n.id || c[1] === n.id);
+      el.style.borderColor = '#7c3aed';
+      setTimeout(() => { el.style.borderColor = ''; }, 600);
+    });
+    container.appendChild(el);
+  });
+})();
+
+// ═══════════ AI CHAT ═══════════
+function sendChat() {
+  const input = document.getElementById('chatInput');
+  const msg = input.value.trim();
+  if (!msg) return;
+
+  const container = document.getElementById('chatMessages');
+
+  // User message
+  const userMsg = document.createElement('div');
+  userMsg.className = 'chat-msg user';
+  userMsg.textContent = msg;
+  container.appendChild(userMsg);
+
+  // AI response (simulated)
+  const responses = [
+    '好问题！让我从知识图谱的角度帮你梳理：你可以从「基础概念 → 核心算法 → 应用场景」三个层级来构建知识框架。建议先种下 3-5 颗关键种子，再让 AI 帮你发现它们之间的关联。 🌱',
+    '我注意到你的知识库中已经有「深度学习」和「数据分析」相关的笔记，要不要我帮你自动生成一个交叉关联的思维导图？',
+    '这是很好的学习方向！根据遗忘曲线，你上周学习的相关内容现在正是复习的最佳时机，要我现在帮你调出那几条笔记吗？ 📚',
+    '你的知识花园越来越丰富了！目前你有 12 个学科领域的种子，其中「认知科学」和「机器学习」之间的跨学科连接最多——这恰好是当前最热门的研究方向。',
+  ];
+  const aiMsg = document.createElement('div');
+  aiMsg.className = 'chat-msg ai';
+  aiMsg.textContent = responses[Math.floor(Math.random() * responses.length)];
+  container.appendChild(aiMsg);
+
+  input.value = '';
+  container.scrollTop = container.scrollHeight;
+}
+
+// ═══════════ POMODORO ═══════════
+let pomoState = { running: false, seconds: 25*60, interval: null };
+
+function updatePomo() {
+  const m = Math.floor(pomoState.seconds / 60);
+  const s = pomoState.seconds % 60;
+  document.getElementById('pomoTime').textContent =
+    String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0');
+}
+
+function togglePomo() {
+  const circle = document.getElementById('pomoCircle');
+  const btn = document.getElementById('pomoBtn');
+  const label = document.getElementById('pomoLabel');
+
+  if (pomoState.running) {
+    clearInterval(pomoState.interval);
+    circle.classList.remove('running');
+    btn.textContent = '▶ 开始专注';
+    label.textContent = '已暂停 — 点击继续';
+    pomoState.running = false;
+  } else {
+    pomoState.interval = setInterval(() => {
+      pomoState.seconds--;
+      updatePomo();
+      if (pomoState.seconds <= 0) {
+        clearInterval(pomoState.interval);
+        circle.classList.remove('running');
+        btn.textContent = '🎉 完成！再来一个';
+        label.textContent = '✅ 番茄钟完成！休息5分钟吧';
+        pomoState.running = false;
+        pomoState.seconds = 25*60;
+        updatePomo();
+      }
+    }, 1000);
+    circle.classList.add('running');
+    btn.textContent = '⏸ 暂停';
+    label.textContent = '专注中...保持专注！';
+    pomoState.running = true;
+  }
+}
+
+// ═══════════ SEED COLLECTOR ═══════════
+function addSeed() {
+  const input = document.getElementById('seedInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const list = document.getElementById('seedList');
+  const item = document.createElement('div');
+  item.className = 'todo-mini-item';
+  item.innerHTML = `<div class="todo-mini-check"></div>${text}`;
+  item.addEventListener('click', function() {
+    this.classList.toggle('done');
+    const check = this.querySelector('.todo-mini-check');
+    check.textContent = this.classList.contains('done') ? '✓' : '';
+  });
+  list.appendChild(item);
+  input.value = '';
+}
+
+// Seed list click handler
+document.getElementById('seedList')?.addEventListener('click', function(e) {
+  const item = e.target.closest('.todo-mini-item');
+  if (!item) return;
+  item.classList.toggle('done');
+  item.querySelector('.todo-mini-check').textContent =
+    item.classList.contains('done') ? '✓' : '';
+});
+
+// ═══════════ ANIMATED COUNTERS ═══════════
+(function() {
+  const counters = [
+    { el: document.getElementById('countUsers'), target: 12847, suffix: '' },
+    { el: document.getElementById('countNotes'), target: 1024391, suffix: '' },
+    { el: document.getElementById('countLinks'), target: 8293456, suffix: '' },
+  ];
+
+  const format = (n) => n.toLocaleString('zh-CN');
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        counters.forEach(({el, target, suffix}) => {
+          const duration = 2000;
+          const start = performance.now();
+          const initial = 0;
+          function tick(now) {
+            const elapsed = now - start;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            el.textContent = format(Math.round(initial + (target - initial) * eased)) + suffix;
+            if (progress < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        });
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+
+  const statsContainer = document.querySelector('.cta-stats');
+  if (statsContainer) observer.observe(statsContainer);
+})();
 </script>
 </body>
 </html>
