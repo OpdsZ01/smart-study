@@ -277,7 +277,8 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
       <span class="exp-title">🕸️ 知识图谱探索</span>
       <div class="exp-controls">
         <input type="text" id="graphSearch" placeholder="搜索节点..." oninput="searchGraph()">
-        <button onclick="addGraphNode()">+ 添加节点</button>
+        <input type="text" id="addNodeInput" placeholder="新主题名称..." style="width:130px;display:none" onkeydown="if(event.key==='Enter')addGraphNode()" onblur="this.style.display='none'">
+        <button id="showAddBtn" onclick="showAddInput()">+ 添加节点</button>
         <button class="primary" onclick="resetGraph()">↺ 重置</button>
       </div>
     </div>
@@ -290,7 +291,10 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
       <h4 id="ndTitle"></h4><span class="nd-type" id="ndType"></span>
       <p style="font-size:0.82rem;opacity:0.7" id="ndDesc"></p>
       <div class="nd-stats"><div class="nd-stat"><div class="v" id="ndConnections">0</div><div class="l">连接数</div></div><div class="nd-stat"><div class="v" id="ndChildren">0</div><div class="l">子节点</div></div></div>
-      <button class="nd-action accent" onclick="addChildNode()">+ 添加子节点</button>
+      <div style="display:flex;gap:6px;margin-top:8px">
+        <input type="text" id="addChildInput" placeholder="子节点名称..." style="flex:1;padding:9px 12px;border-radius:12px;border:1px solid rgba(255,255,255,0.15);background:rgba(255,255,255,0.05);color:#fff;font-size:0.82rem;font-family:var(--font);outline:none" onkeydown="if(event.key==='Enter')addChildNode()">
+        <button class="nd-action accent" onclick="addChildNode()" style="width:auto;flex-shrink:0;margin-top:0">+ 添加</button>
+      </div>
       <button class="nd-action" onclick="deleteGraphNode()">🗑 删除此节点</button>
     </div>
   </div>
@@ -490,7 +494,7 @@ function initGraph() {
   let draggingNode = null, draggingCamera = false;
   let dragStart = { x:0, y:0 }, nodeDragStart = { x:0, y:0 };
 
-  const physics = { repulsion:4500, springLen:130, springK:0.04, damping:0.85, boundaryForce:0.10, margin:70 };
+  const physics = { repulsion:2000, springLen:120, springK:0.03, damping:0.84, boundaryForce:0.08, margin:70 };
 
   function getNodeById(id) { return nodes.find(n => n.id===id); }
   function getVisibleEdges() {
@@ -598,7 +602,7 @@ function initGraph() {
     document.getElementById('ndTitle').textContent=n.label;
     document.getElementById('ndType').textContent=n.isRoot?'🌳 根主题':(n.children&&n.children.length?'🌿 分支节点':'🌱 叶子节点');
     document.getElementById('ndType').style.color=n.color;
-    document.getElementById('ndDesc').textContent=(n.children&&n.children.length)?'包含 '+n.children.length+' 个子节点，双击节点可展开/收起':'叶子节点，可添加子节点来扩展知识分支';
+    document.getElementById('ndDesc').textContent=(n.children&&n.children.length)?'包含 '+n.children.length+' 个子节点':'叶子节点，在下方输入名称添加子节点';
     document.getElementById('ndConnections').textContent=edges.filter(e=>e.from===n.id||e.to===n.id).length;
     document.getElementById('ndChildren').textContent=(n.children||[]).length;
     document.getElementById('nodeDetail').classList.add('show');
@@ -612,12 +616,15 @@ function initGraph() {
   window.addChildNode = function() {
     const parent = graphState&&graphState._selectedNode;
     if(!parent) return;
-    const label=prompt('输入子节点名称：'); if(!label||!label.trim()) return;
+    const input = document.getElementById('addChildInput');
+    const label = (input?.value||'').trim();
+    if(!label) return;
     const id='n'+(nodeCounter++);
     const angle=Math.random()*Math.PI*2, dist=50+Math.random()*60;
-    const nn={id,label:label.trim(),x:parent.x+Math.cos(angle)*dist,y:parent.y+Math.sin(angle)*dist,r:10,color:nodeColors[Math.floor(Math.random()*nodeColors.length)],parent:parent.id};
+    const nn={id,label:label,x:parent.x+Math.cos(angle)*dist,y:parent.y+Math.sin(angle)*dist,r:10,color:nodeColors[Math.floor(Math.random()*nodeColors.length)],parent:parent.id};
     nodes.push(nn); if(!parent.children) parent.children=[]; parent.children.push(id); addEdge(parent.id,id);
     selectedNode=nn; if(graphState) graphState._selectedNode=nn; showDetail(nn);
+    if(input) input.value='';
   };
   window.deleteGraphNode = function() {
     const n=graphState&&graphState._selectedNode; if(!n) return;
@@ -630,10 +637,26 @@ function initGraph() {
     for(let i=edges.length-1;i>=0;i--){if(toRemove.has(edges[i].from)||toRemove.has(edges[i].to)) edges.splice(i,1);}
     closeDetail();
   };
+  window.showAddInput = function() {
+    const input = document.getElementById('addNodeInput');
+    const btn = document.getElementById('showAddBtn');
+    if(!input||!btn) return;
+    input.style.display='inline-block';
+    input.focus();
+    btn.style.display='none';
+    // Hide input when user clicks away or presses Escape
+    const hide = () => { input.style.display='none'; btn.style.display='inline-block'; input.value=''; };
+    input.onblur = () => setTimeout(hide, 150);
+    input.onkeydown = (ev) => { if(ev.key==='Escape') hide(); };
+  };
+
   window.addGraphNode = function() {
-    const label=prompt('输入新主题名称：'); if(!label||!label.trim()) return;
+    const input = document.getElementById('addNodeInput');
+    const btn = document.getElementById('showAddBtn');
+    const label = (input?.value||'').trim();
+    if(!label) return;
     const id='n'+(nodeCounter++);
-    // Find an open spot: sample positions away from existing nodes
+    // Find an open spot
     let bestX=W/2, bestY=H/2, bestDist=0;
     for(let attempt=0;attempt<30;attempt++){
       const tx=80+Math.random()*(W-160), ty=80+Math.random()*(H-160);
@@ -641,10 +664,12 @@ function initGraph() {
       nodes.forEach(n=>{const d=Math.hypot(n.x-tx,n.y-ty);if(d<minDist)minDist=d;});
       if(minDist>bestDist){bestDist=minDist;bestX=tx;bestY=ty;}
     }
-    const nn={id,label:label.trim(),x:bestX,y:bestY,r:14,color:nodeColors[Math.floor(Math.random()*nodeColors.length)]};
+    const nn={id,label:label,x:bestX,y:bestY,r:14,color:nodeColors[Math.floor(Math.random()*nodeColors.length)]};
     nodes.push(nn);
-    // Don't auto-connect: this is an independent root node
-    // Natural repulsion from other nodes will position it in an open area
+    // Clear and hide input
+    if(input) input.value='';
+    if(input) input.style.display='none';
+    if(btn) btn.style.display='inline-block';
   };
   window.resetGraph = function() {
     nodes=JSON.parse(JSON.stringify(initialNodes)); nodeCounter=13; edges.length=0;
