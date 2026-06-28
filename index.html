@@ -187,11 +187,45 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
 .chat-bar button{padding:12px 20px;border-radius:20px;background:var(--mint);color:#fff;border:none;font-weight:700;cursor:pointer;font-family:var(--font)}
 .chat-api-note{text-align:center;font-size:0.7rem;color:rgba(255,255,255,0.25);padding:8px}
 
+/* ── STEPS ── */
+.steps-grid{display:flex;align-items:flex-start;justify-content:center;gap:12px;flex-wrap:wrap}
+.step-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:26px 20px;text-align:center;flex:1;min-width:160px;max-width:200px;transition:all var(--transition);position:relative}
+.step-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.step-num{font-size:0.7rem;font-weight:800;color:var(--accent);letter-spacing:2px;margin-bottom:8px}
+.step-icon{font-size:2rem;display:block;margin-bottom:10px}
+.step-card h4{font-size:1rem;font-weight:700;margin-bottom:6px}
+.step-card p{font-size:0.82rem;color:var(--text-muted);line-height:1.5}
+.step-arrow{font-size:1.5rem;color:var(--border);padding-top:40px;flex-shrink:0}
+
+/* ── WHY ── */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
+.why-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:30px 24px;transition:all var(--transition)}
+.why-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.why-card h4{font-size:1.05rem;font-weight:700;margin-bottom:8px}
+.why-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.6}
+.why-icon-wrap{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:14px;font-size:1.6rem}
+.why-vs{font-size:0.7rem;color:var(--text-muted);font-weight:600;padding:2px 8px;background:#f5f0e8;border-radius:10px}
+
+/* ── PERSONAS ── */
+.persona-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.persona-card{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:28px 24px;transition:all var(--transition)}
+.persona-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.persona-header{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.persona-avatar{width:48px;height:48px;border-radius:50%;background:#f5f0e8;display:flex;align-items:center;justify-content:center;font-size:1.4rem}
+.persona-card h4{font-size:1rem;font-weight:700}
+.persona-tag{font-size:0.72rem;color:var(--accent);background:#fef0d5;padding:2px 10px;border-radius:10px;font-weight:600}
+.persona-card p{font-size:0.9rem;color:var(--text-muted);line-height:1.7;font-style:italic}
+.persona-stats{display:flex;gap:14px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+.persona-stats span{font-size:0.78rem;color:var(--text-muted);font-weight:600}
+
 @media(max-width:768px){
   .landing-nav .nav-links a:not(.nav-cta){display:none}
   .node-detail{width:260px}
   .exp-controls input{width:120px}
   .focus-main{flex-direction:column;gap:28px;align-items:center}
+  .step-arrow{display:none}
+  .steps-grid{flex-direction:column;align-items:center}
+  .step-card{max-width:100%}
 }
 
 ::-webkit-scrollbar{width:5px}
@@ -207,6 +241,8 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
   <ul class="nav-links">
     <li><a href="#problem">痛点</a></li>
     <li><a href="#features">功能</a></li>
+    <li><a href="#how">流程</a></li>
+    <li><a href="#scenarios-detail">案例</a></li>
     <li><a href="#explore" class="nav-cta" onclick="navToPage('explore');return false">✨ 开始使用</a></li>
   </ul>
 </nav>
@@ -260,6 +296,133 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
       <p>你的私人知识策展人。智能对话、知识整理、苏格拉底式提问——驱动认知升级。</p>
       <span class="fc-tag chat">知识对话 · 智能整理 · 思维启发</span>
     </a>
+  </div>
+</section>
+
+<!-- ═══════════════ HOW IT WORKS ═══════════════ -->
+<section class="section" id="how">
+  <div style="text-align:center;margin-bottom:44px" class="reveal">
+    <span class="section-label" style="background:#d8f3dc;color:#2d5a3b">🔄 使用流程</span>
+    <h2>四步构建你的<strong class="gradient-text">认知花园</strong></h2>
+  </div>
+  <div class="steps-grid reveal">
+    <div class="step-card">
+      <div class="step-num">01</div>
+      <div class="step-icon">🌱</div>
+      <h4>种下种子</h4>
+      <p>在知识图谱中创建节点——每条笔记、每个概念都是一颗知识种子。支持手动添加或AI自动提取。</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">02</div>
+      <div class="step-icon">🔗</div>
+      <h4>AI 发现关联</h4>
+      <p>花园管家自动分析种子之间的语义关联，建立跨学科连接——你会发现认知科学和机器学习原来如此接近。</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">03</div>
+      <div class="step-icon">🌿</div>
+      <h4>持续浇灌</h4>
+      <p>用番茄钟专注学习，AI 在每次专注后帮你整理要点。间隔复习提醒让你不再遗忘。</p>
+    </div>
+    <div class="step-arrow">→</div>
+    <div class="step-card">
+      <div class="step-num">04</div>
+      <div class="step-icon">🌳</div>
+      <h4>收获智慧</h4>
+      <p>零散的种子长成结构化的知识大树。跨领域灵感自然涌现，认知体系日渐丰盈。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ WHY DIFFERENT ═══════════════ -->
+<section class="section-full" style="background:linear-gradient(180deg,#fdf9f4 0%,#f7f1e5 50%,#fdf9f4 100%)">
+  <div class="section">
+    <div style="text-align:center;margin-bottom:40px" class="reveal">
+      <span class="section-label" style="background:#fef0d5;color:#c8792d">💎 为什么选择认知花园</span>
+      <h2>不只是工具，而是<strong class="gradient-text">认知伙伴</strong></h2>
+    </div>
+    <div class="why-grid reveal">
+      <div class="why-card">
+        <div class="why-icon-wrap"><span>📁</span><span class="why-vs">vs</span><span>🕸️</span></div>
+        <h4>文件夹 → 知识图谱</h4>
+        <p>传统笔记用文件夹套文件夹，知识被困在层级里。认知花园用图结构存储——一个节点可以同时属于多条路径。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap"><span>🔍</span><span class="why-vs">vs</span><span>🤖</span></div>
+        <h4>手动整理 → AI 策展</h4>
+        <p>不再花时间打标签、建目录。AI 自动理解你的笔记内容，帮你归类、关联、甚至主动提问激发思考。</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon-wrap"><span>📝</span><span class="why-vs">vs</span><span>🌐</span></div>
+        <h4>孤立笔记 → 知识生态</h4>
+        <p>每篇笔记不再是孤岛。在认知花园里，知识会随时间生长——新笔记自动融入已有体系，旧知识不断被新视角激活。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ DETAILED SCENARIOS ═══════════════ -->
+<section class="section" id="scenarios-detail">
+  <div style="text-align:center;margin-bottom:40px" class="reveal">
+    <span class="section-label" style="background:#fce4d6;color:#c0766b">👥 谁在使用认知花园</span>
+    <h2>从学生到创业者，<br>每个人都有自己的<strong class="gradient-text">认知花园</strong></h2>
+  </div>
+  <div class="persona-grid reveal">
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar">🎓</div>
+        <div>
+          <h4>考研学生 · 小林</h4>
+          <span class="persona-tag">跨专业备考</span>
+        </div>
+      </div>
+      <p>「用认知花园把 4 门专业课的知识点串联成图谱，AI 自动标出我的薄弱环节。复习效率提升了不止一倍。」</p>
+      <div class="persona-stats"><span>📚 327 个知识节点</span><span>🔗 1,204 条关联</span></div>
+    </div>
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar">💻</div>
+        <div>
+          <h4>程序员 · Alex</h4>
+          <span class="persona-tag">持续学习者</span>
+        </div>
+      </div>
+      <p>「技术栈更新太快了。认知花园帮我追踪每个技术领域的学习进度，AI 在我学 Rust 时自动关联了之前 C++ 的内存管理笔记。」</p>
+      <div class="persona-stats"><span>📚 512 个知识节点</span><span>🔗 2,891 条关联</span></div>
+    </div>
+    <div class="persona-card">
+      <div class="persona-header">
+        <div class="persona-avatar">✍️</div>
+        <div>
+          <h4>内容创作者 · 小雅</h4>
+          <span class="persona-tag">知识博主</span>
+        </div>
+      </div>
+      <p>「每次写稿卡壳时，就去花园里「灵感漫步」——随机浏览不同领域的节点，总能撞见意想不到的选题角度。」</p>
+      <div class="persona-stats"><span>📚 189 个知识节点</span><span>🔗 673 条关联</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ VISION ═══════════════ -->
+<section class="section-full" style="background:linear-gradient(180deg,#eaf2e8 0%,#fdf9f4 100%);padding:80px 24px">
+  <div class="section reveal" style="text-align:center">
+    <span class="section-label" style="background:#d8f3dc;color:#2d5a3b">🌍 我们的愿景</span>
+    <h2 style="max-width:700px;margin:0 auto">让每个人都能<strong class="gradient-text">系统性地思考</strong></h2>
+    <p class="text-muted" style="max-width:600px;margin:16px auto 0;font-size:1.05rem;line-height:1.8">
+      在信息碎片化的时代，<strong>系统思考</strong>成了稀缺能力。<br><br>
+      认知花园的使命不是帮你「记更多」，而是帮你<strong>「连起来」</strong>——<br>
+      让每一条知识都找到它在认知网络中的位置，<br>
+      让每一次学习都成为已有体系的自然延伸。<br><br>
+      我们相信：<strong>真正的智慧，来自连接。</strong>
+    </p>
+    <div style="margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <span style="padding:8px 16px;background:#fff;border-radius:20px;font-size:0.85rem;font-weight:600;border:1px solid var(--border)">🎯 连接比记忆更重要</span>
+      <span style="padding:8px 16px;background:#fff;border-radius:20px;font-size:0.85rem;font-weight:600;border:1px solid var(--border)">🌱 成长比囤积更重要</span>
+      <span style="padding:8px 16px;background:#fff;border-radius:20px;font-size:0.85rem;font-weight:600;border:1px solid var(--border)">🤖 AI 增强而非替代</span>
+    </div>
   </div>
 </section>
 
