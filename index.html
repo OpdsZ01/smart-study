@@ -666,10 +666,11 @@ function initGraph() {
   const ctx = canvas.getContext('2d');
   ctx.scale(dpr, dpr);
 
-  const nodeColors = ['#e8a85c','#5fa888','#c0766b','#e2b443','#588157','#d4857b','#a3b18a','#c8792d'];
+  // Rich vibrant colors
+  const nodeColors = ['#FF6B6B','#4ECDC4','#FFE66D','#7B68EE','#FF8C42','#45B7D1','#96CEB4','#FF69B4','#00D2FF','#F7DC6F','#BB8FCE','#82E0AA'];
 
   const initialNodes = [
-    { id:'c',label:'认知花园',x:W/2,y:H/2,r:22,color:'#e2b443',isRoot:true,children:['a','b','d','g','h'] },
+    { id:'c',label:'认知花园',x:W/2,y:H/2,r:24,color:'#FFE66D',isRoot:true,children:['a','b','d','g','h'] },
     { id:'a',label:'知识图谱',x:W/2-160,y:H/2-120,r:14,color:'#e8a85c',parent:'c',children:['a1','a2'] },
     { id:'a1',label:'语义关联',x:W/2-240,y:H/2-200,r:10,color:'#e8a85c',parent:'a' },
     { id:'a2',label:'双向链接',x:W/2-100,y:H/2-200,r:10,color:'#e8a85c',parent:'a' },
@@ -681,7 +682,7 @@ function initGraph() {
     { id:'h',label:'刻意练习',x:W/2-20,y:H/2-170,r:12,color:'#a3b18a',parent:'c' },
     { id:'i',label:'跨学科',x:W/2+100,y:H/2+200,r:12,color:'#d4857b',parent:'c' },
     { id:'e',label:'费曼学习法',x:W/2+40,y:H/2-130,r:11,color:'#c8792d',parent:'c' },
-    { id:'f',label:'思维模型',x:W/2+280,y:H/2+60,r:11,color:'#e2b443' },
+    { id:'f',label:'思维模型',x:W/2+280,y:H/2+60,r:11,color:'#F7DC6F' },
   ];
 
   const edges = [];
@@ -747,12 +748,28 @@ function initGraph() {
     });
   }
 
+  // Background particles
+  const bgParticles = [];
+  for(let i=0;i<80;i++){
+    bgParticles.push({x:Math.random()*W, y:Math.random()*H, r:0.3+Math.random()*1.2, vx:(Math.random()-0.5)*0.3, vy:(Math.random()-0.5)*0.3, o:0.15+Math.random()*0.35});
+  }
+
   function draw() {
     ctx.clearRect(0,0,W,H);
-    // Grid
-    ctx.strokeStyle='rgba(255,255,255,0.015)'; ctx.lineWidth=1;
-    for(let x=40;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
-    for(let y=40;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+
+    // Animated starfield background
+    bgParticles.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy;
+      if(p.x<0) p.x=W; if(p.x>W) p.x=0;
+      if(p.y<0) p.y=H; if(p.y>H) p.y=0;
+      ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+      ctx.fillStyle=`rgba(255,255,255,${p.o})`; ctx.fill();
+    });
+
+    // Subtle radial vignette
+    const vignette = ctx.createRadialGradient(W/2,H/2,W*0.4,W/2,H/2,W*0.9);
+    vignette.addColorStop(0,'transparent'); vignette.addColorStop(1,'rgba(0,0,0,0.3)');
+    ctx.fillStyle=vignette; ctx.fillRect(0,0,W,H);
 
     ctx.save(); ctx.translate(cam.x,cam.y); ctx.scale(cam.zoom,cam.zoom);
 
@@ -760,9 +777,13 @@ function initGraph() {
       const a=getNodeById(e.from), b=getNodeById(e.to);
       if(!a||!b) return;
       const isCross = !((a.parent===b.id)||(b.parent===a.id)||(a.children&&a.children.includes(b.id))||(b.children&&b.children.includes(a.id)));
-      ctx.strokeStyle=isCross?'rgba(200,180,160,0.12)':'rgba(200,180,160,0.20)';
-      ctx.lineWidth=isCross?0.8:1.5;
-      if(isCross) ctx.setLineDash([4,6]); else ctx.setLineDash([]);
+      // Gradient edge
+      const edgeGrad = ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+      edgeGrad.addColorStop(0, a.color+'55');
+      edgeGrad.addColorStop(1, b.color+'55');
+      ctx.strokeStyle=isCross?'rgba(255,255,255,0.06)':edgeGrad;
+      ctx.lineWidth=isCross?0.7:1.8;
+      if(isCross) ctx.setLineDash([3,7]); else ctx.setLineDash([]);
       ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
     });
     ctx.setLineDash([]);
@@ -770,27 +791,46 @@ function initGraph() {
     nodes.forEach(n => {
       const isSel=n===selectedNode, isHov=n===hoveredNode;
       const r=n.r||10;
+      // Outer glow for selected
       if(isSel) {
-        const g=ctx.createRadialGradient(n.x,n.y,r*0.5,n.x,n.y,r*2.5);
-        g.addColorStop(0,n.color+'88'); g.addColorStop(1,'transparent');
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(n.x,n.y,r*2.5,0,Math.PI*2); ctx.fill();
+        for(let i=3;i>=1;i--){
+          const g=ctx.createRadialGradient(n.x,n.y,r*0.6,n.x,n.y,r*(1.5+i*0.8));
+          g.addColorStop(0,n.color+'60'); g.addColorStop(1,'transparent');
+          ctx.fillStyle=g; ctx.beginPath(); ctx.arc(n.x,n.y,r*(1.5+i*0.8),0,Math.PI*2); ctx.fill();
+        }
       }
+      // Hover glow
       if(isHov&&!isSel) {
-        const g=ctx.createRadialGradient(n.x,n.y,r*0.5,n.x,n.y,r*2);
-        g.addColorStop(0,n.color+'44'); g.addColorStop(1,'transparent');
-        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(n.x,n.y,r*2,0,Math.PI*2); ctx.fill();
+        const g=ctx.createRadialGradient(n.x,n.y,r*0.5,n.x,n.y,r*2.2);
+        g.addColorStop(0,n.color+'33'); g.addColorStop(1,'transparent');
+        ctx.fillStyle=g; ctx.beginPath(); ctx.arc(n.x,n.y,r*2.2,0,Math.PI*2); ctx.fill();
       }
-      const grad=ctx.createRadialGradient(n.x-r*0.3,n.y-r*0.3,r*0.1,n.x,n.y,r);
-      grad.addColorStop(0,n.color+'ee'); grad.addColorStop(1,n.color+'44');
-      ctx.fillStyle=grad;
-      if(n.isRoot){ctx.fillStyle='#e2b443';ctx.shadowColor='#e2b443';ctx.shadowBlur=isSel?20:8;}
+      // 3D-like sphere with highlight
+      const bodyGrad = ctx.createRadialGradient(n.x-r*0.3,n.y-r*0.35,r*0.05,n.x,n.y,r);
+      bodyGrad.addColorStop(0,'rgba(255,255,255,0.85)');
+      bodyGrad.addColorStop(0.25,n.color);
+      bodyGrad.addColorStop(0.7,n.color+'99');
+      bodyGrad.addColorStop(1,'rgba(0,0,0,0.3)');
+      ctx.fillStyle=bodyGrad;
+      if(n.isRoot){
+        // Root node: golden with sparkle
+        const rootGrad = ctx.createRadialGradient(n.x-r*0.25,n.y-r*0.3,r*0.05,n.x,n.y,r);
+        rootGrad.addColorStop(0,'rgba(255,255,255,0.95)');
+        rootGrad.addColorStop(0.2,'#FFE66D');
+        rootGrad.addColorStop(0.6,'#FF8C42');
+        rootGrad.addColorStop(1,'rgba(180,80,20,0.5)');
+        ctx.fillStyle=rootGrad;
+        if(isSel||isHov){ctx.shadowColor='#FFE66D';ctx.shadowBlur=isSel?24:12;}
+      }
       ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2); ctx.fill(); ctx.shadowBlur=0;
-      ctx.strokeStyle=isSel?'#fff':(isHov?n.color+'88':n.color+'44');
-      ctx.lineWidth=isSel?2:1;
+
+      // Border
+      ctx.strokeStyle=isSel?'#fff':(isHov?'rgba(255,255,255,0.7)':'rgba(255,255,255,0.15)');
+      ctx.lineWidth=isSel?2.5:(isHov?2:0.8);
       ctx.beginPath(); ctx.arc(n.x,n.y,r,0,Math.PI*2); ctx.stroke();
-      if(n.children&&n.children.length){ctx.fillStyle='#fff';ctx.font='bold 9px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.children.length+'↳',n.x+r+10,n.y);}
+      if(n.children&&n.children.length){ctx.fillStyle='rgba(0,0,0,0.5)';ctx.beginPath();ctx.arc(n.x+r+12,n.y,9,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 8px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.children.length,n.x+r+12,n.y);}
       ctx.fillStyle='rgba(255,255,255,'+(isSel||isHov?0.95:0.7)+')';
-      ctx.font=(n.isRoot?'bold ':'')+(n.isRoot?12:10)+'px "PingFang SC","Microsoft YaHei",sans-serif';
+      ctx.font=(n.isRoot?'bold 12':'10')+'px "PingFang SC","Microsoft YaHei",sans-serif';
       ctx.textAlign='center'; ctx.textBaseline='top';
       ctx.fillText(n.label,n.x,n.y+r+4);
     });
