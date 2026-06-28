@@ -127,40 +127,51 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
 .node-detail button.nd-action.accent:hover{background:var(--accent-light)}
 
 /* Focus page */
-.focus-page{width:100vw;height:100vh;background:radial-gradient(ellipse at center,#1a2f1f 0%,#0d1117 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;position:relative;overflow:hidden;padding-top:50px}
-.focus-layout{display:flex;gap:40px;align-items:center;flex-wrap:wrap;justify-content:center}
-.focus-left{display:flex;flex-direction:column;align-items:center;gap:16px}
-.focus-orb{width:200px;height:200px;border-radius:50%;border:3px solid rgba(255,255,255,0.08);display:flex;align-items:center;justify-content:center;transition:border-color 0.5s,box-shadow 0.5s}
-.focus-orb.running{border-color:var(--mint);animation:orbPulse 2s ease-in-out infinite}
-@keyframes orbPulse{0%,100%{box-shadow:0 0 40px rgba(95,168,136,0.2),0 0 80px rgba(95,168,136,0.1)}50%{box-shadow:0 0 60px rgba(95,168,136,0.35),0 0 120px rgba(95,168,136,0.2)}}
-.focus-orb.done{border-color:var(--gold);animation:none;box-shadow:0 0 50px rgba(226,180,67,0.3)}
-.focus-time{font-size:2.8rem;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:4px}
-.focus-btn{padding:14px 32px;border-radius:26px;background:var(--mint);color:#fff;border:none;font-weight:700;font-size:1rem;cursor:pointer;font-family:var(--font);transition:all var(--transition)}
-.focus-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(95,168,136,0.35)}
+/* ── FOCUS PAGE REDESIGN ── */
+.focus-page-new{width:100vw;height:100vh;background:radial-gradient(ellipse at 30% 40%,#1a2f1f 0%,#0d1117 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding-top:50px}
+.focus-main{display:flex;gap:50px;align-items:flex-start;flex-wrap:wrap;justify-content:center;max-width:960px;width:100%;padding:0 24px}
+.focus-timer-area{display:flex;flex-direction:column;align-items:center;gap:14px;flex-shrink:0}
+.focus-ring-wrap{position:relative;width:240px;height:240px}
+.focus-ring-svg{width:100%;height:100%}
+.focus-ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.focus-time-big{font-size:3rem;font-weight:900;color:#fff;font-variant-numeric:tabular-nums;letter-spacing:5px;line-height:1}
+.focus-task-name{font-size:0.82rem;color:rgba(255,255,255,0.5);margin-top:6px;max-width:160px;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.focus-task-input{width:220px;padding:10px 16px;border-radius:20px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:#fff;font-size:0.85rem;font-family:var(--font);outline:none;text-align:center;transition:border var(--transition)}
+.focus-task-input:focus{border-color:var(--mint)}
+.focus-task-input::placeholder{color:rgba(255,255,255,0.2)}
+.focus-start-btn{padding:16px 48px;border-radius:28px;background:var(--mint);color:#fff;border:none;font-weight:800;font-size:1.1rem;cursor:pointer;font-family:var(--font);transition:all var(--transition);letter-spacing:1px}
+.focus-start-btn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(95,168,136,0.40)}
+.focus-start-btn.running{background:#c0766b;animation:btnPulse 2s ease-in-out infinite}
+@keyframes btnPulse{0%,100%{box-shadow:0 0 0 0 rgba(192,118,107,0.4)}50%{box-shadow:0 0 0 16px rgba(192,118,107,0)}}
 .focus-presets{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.focus-presets button{padding:8px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.7);cursor:pointer;font-weight:600;font-size:0.85rem;font-family:var(--font);transition:all var(--transition)}
+.focus-presets button{padding:8px 18px;border-radius:16px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);cursor:pointer;font-weight:600;font-size:0.85rem;font-family:var(--font);transition:all var(--transition)}
 .focus-presets button.active{background:var(--mint);border-color:var(--mint);color:#fff}
 .focus-presets button:hover:not(.active){border-color:rgba(255,255,255,0.3);color:#fff}
-.focus-category{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center}
-.focus-category span{font-size:0.8rem;color:rgba(255,255,255,0.5)}
-.focus-cat-btn{padding:6px 14px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);cursor:pointer;font-weight:600;font-size:0.8rem;font-family:var(--font);transition:all var(--transition)}
-.focus-cat-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(226,180,67,0.1)}
+.focus-category{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.focus-cat-btn{padding:6px 12px;border-radius:14px;border:1px solid rgba(255,255,255,0.12);background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.55);cursor:pointer;font-weight:600;font-size:0.78rem;font-family:var(--font);transition:all var(--transition)}
+.focus-cat-btn.active{border-color:var(--gold);color:var(--gold);background:rgba(226,180,67,0.12)}
 .focus-cat-btn:hover:not(.active){border-color:rgba(255,255,255,0.3);color:#fff}
 
-/* Stats panel */
-.focus-right{display:flex;flex-direction:column;gap:16px;min-width:260px}
-.focus-stats-row{display:flex;gap:20px;justify-content:center}
-.focus-stat{text-align:center}
-.focus-stat .v{font-size:1.4rem;font-weight:800;color:#fff}
-.focus-stat .l{font-size:0.72rem;color:rgba(255,255,255,0.5);margin-top:2px}
-.stats-canvas-wrap{width:200px;height:200px;position:relative}
+/* Focus Stats Area */
+.focus-stats-area{display:flex;flex-direction:column;gap:14px;min-width:240px;max-width:280px;flex:1}
+.focus-goal-card{background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;padding:14px 16px}
+.goal-bar-bg{width:100%;height:6px;border-radius:3px;background:rgba(255,255,255,0.06);overflow:hidden}
+.goal-bar-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--mint),var(--gold));transition:width 0.6s ease;width:0%}
+.focus-quick-stats{display:flex;gap:0;background:rgba(255,255,255,0.03);border:1px solid rgba(255,255,255,0.06);border-radius:14px;overflow:hidden}
+.fqs-item{flex:1;text-align:center;padding:12px 8px;border-right:1px solid rgba(255,255,255,0.04)}
+.fqs-item:last-child{border-right:none}
+.fqs-val{font-size:1.3rem;font-weight:800;color:#fff}
+.fqs-lbl{font-size:0.68rem;color:rgba(255,255,255,0.4);margin-top:2px}
+
+.stats-canvas-wrap{width:100%;height:170px;display:flex;align-items:center;justify-content:center}
 .stats-canvas-wrap canvas{display:block}
-.stats-legend{display:flex;flex-direction:column;gap:4px;margin-top:8px}
-.stats-legend-item{display:flex;align-items:center;gap:6px;font-size:0.72rem;color:rgba(255,255,255,0.7)}
-.stats-legend-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
-.session-log{max-height:120px;overflow-y:auto;font-size:0.72rem;color:rgba(255,255,255,0.5)}
-.session-log .log-entry{display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px solid rgba(255,255,255,0.04)}
-.session-log .log-entry .log-cat{color:rgba(255,255,255,0.3)}
+.stats-legend{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center}
+.stats-legend-item{display:flex;align-items:center;gap:5px;font-size:0.7rem;color:rgba(255,255,255,0.6)}
+.stats-legend-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.session-log{max-height:140px;overflow-y:auto;font-size:0.72rem;color:rgba(255,255,255,0.45)}
+.session-log .log-entry{display:flex;justify-content:space-between;align-items:center;padding:6px 10px;margin-bottom:2px;border-radius:8px;background:rgba(255,255,255,0.02);gap:8px}
+.session-log .log-entry .log-cat{font-size:0.68rem;color:rgba(255,255,255,0.3)}
+.session-log .log-entry .log-time{font-size:0.68rem;color:rgba(255,255,255,0.2)}
 
 /* Chat page */
 .chat-page{width:100vw;height:100vh;background:#0d1117;display:flex;flex-direction:column}
@@ -180,7 +191,7 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
   .landing-nav .nav-links a:not(.nav-cta){display:none}
   .node-detail{width:260px}
   .exp-controls input{width:120px}
-  .focus-layout{flex-direction:column;gap:24px}
+  .focus-main{flex-direction:column;gap:28px;align-items:center}
 }
 
 ::-webkit-scrollbar{width:5px}
@@ -302,41 +313,74 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
 
 <!-- ═══════════════ FOCUS ═══════════════ -->
 <div class="page" id="page-focus">
-  <div class="focus-page">
-    <div class="exp-topbar" style="position:absolute;top:0;left:0;right:0">
+  <div class="focus-page-new">
+    <div class="exp-topbar" style="position:absolute;top:0;left:0;right:0;z-index:10">
       <a href="#home" class="back-btn" onclick="navToPage('landing');return false">← 返回首页</a>
       <span class="exp-title">⏱️ 深度专注舱</span>
       <div></div>
     </div>
-    <div class="focus-layout">
-      <div class="focus-left">
+    <div class="focus-main">
+      <!-- LEFT: Timer -->
+      <div class="focus-timer-area">
+        <div class="focus-ring-wrap">
+          <svg class="focus-ring-svg" viewBox="0 0 240 240">
+            <defs>
+              <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#5fa888"/>
+                <stop offset="100%" stop-color="#e2b443"/>
+              </linearGradient>
+            </defs>
+            <circle cx="120" cy="120" r="100" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="8"/>
+            <circle id="focusProgressRing" cx="120" cy="120" r="100" fill="none" stroke="url(#ringGrad)" stroke-width="8" stroke-linecap="round" stroke-dasharray="628.3" stroke-dashoffset="0" transform="rotate(-90 120 120)" style="transition:stroke-dashoffset 1s linear"/>
+          </svg>
+          <div class="focus-ring-center">
+            <div class="focus-time-big" id="focusTimeDisp">25:00</div>
+            <div class="focus-task-name" id="focusTaskName">准备开始</div>
+          </div>
+        </div>
+        <input type="text" class="focus-task-input" id="focusTaskInput" placeholder="✏️ 输入任务名称（可选）..." onkeydown="if(event.key==='Enter')toggleFocusTimer()">
         <div class="focus-category">
-          <span>📂 任务类型：</span>
           <button class="focus-cat-btn active" data-cat="study" onclick="setFocusCat('study',this)">📖 学习</button>
           <button class="focus-cat-btn" data-cat="create" onclick="setFocusCat('create',this)">✏️ 创作</button>
           <button class="focus-cat-btn" data-cat="think" onclick="setFocusCat('think',this)">💭 思考</button>
           <button class="focus-cat-btn" data-cat="read" onclick="setFocusCat('read',this)">📚 阅读</button>
           <button class="focus-cat-btn" data-cat="review" onclick="setFocusCat('review',this)">🔄 复盘</button>
         </div>
-        <div class="focus-orb" id="focusOrb"><span class="focus-time" id="focusTimeDisp">25:00</span></div>
-        <button class="focus-btn" id="focusBtn" onclick="toggleFocusTimer()">▶ 开始专注</button>
         <div class="focus-presets">
-          <button class="active" onclick="setFocusPreset(25,this)">🍅 25分</button>
-          <button onclick="setFocusPreset(5,this)">☕ 5分</button>
-          <button onclick="setFocusPreset(15,this)">🌿 15分</button>
-          <button onclick="setFocusPreset(45,this)">🚀 45分</button>
+          <button class="active" onclick="setFocusPreset(25,this)">🍅 25分钟</button>
+          <button onclick="setFocusPreset(5,this)">☕ 5分钟</button>
+          <button onclick="setFocusPreset(15,this)">🌿 15分钟</button>
+          <button onclick="setFocusPreset(45,this)">🚀 45分钟</button>
         </div>
-        <div class="focus-stats-row">
-          <div class="focus-stat"><div class="v" id="fSessions">0</div><div class="l">今日番茄</div></div>
-          <div class="focus-stat"><div class="v" id="fMinutes">0</div><div class="l">专注分钟</div></div>
-        </div>
+        <button class="focus-start-btn" id="focusBtn" onclick="toggleFocusTimer()">▶ 开始专注</button>
       </div>
-      <div class="focus-right">
+
+      <!-- RIGHT: Stats -->
+      <div class="focus-stats-area">
+        <!-- Daily Goal -->
+        <div class="focus-goal-card">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+            <span style="font-weight:700;font-size:0.9rem">🎯 今日目标</span>
+            <span style="font-size:0.8rem;color:rgba(255,255,255,0.5)" id="goalLabel">0 / 120 分钟</span>
+          </div>
+          <div class="goal-bar-bg"><div class="goal-bar-fill" id="goalBar"></div></div>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="focus-quick-stats">
+          <div class="fqs-item"><div class="fqs-val" id="fSessions">0</div><div class="fqs-lbl">今日番茄</div></div>
+          <div class="fqs-item"><div class="fqs-val" id="fMinutes">0</div><div class="fqs-lbl">专注分钟</div></div>
+          <div class="fqs-item"><div class="fqs-val" id="fStreak">0</div><div class="fqs-lbl">🔥 连续天数</div></div>
+        </div>
+
+        <!-- Category Donut -->
         <div class="stats-canvas-wrap"><canvas id="statsDonut"></canvas></div>
         <div class="stats-legend" id="statsLegend"></div>
-        <div style="font-size:0.72rem;color:rgba(255,255,255,0.4);margin-top:4px">📋 最近会话</div>
+
+        <!-- Session History -->
+        <div style="font-size:0.78rem;font-weight:700;color:rgba(255,255,255,0.6);margin-top:8px">📋 最近会话</div>
         <div class="session-log" id="sessionLog">
-          <div style="color:rgba(255,255,255,0.25)">还没有专注记录</div>
+          <div style="color:rgba(255,255,255,0.2);text-align:center;padding:20px">专注记录将在这里显示</div>
         </div>
       </div>
     </div>
@@ -377,7 +421,7 @@ function navToPage(name) {
       });
     });
   }
-  if (name === 'focus') { setTimeout(drawStatsDonut, 200); }
+  if (name === 'focus') { setTimeout(initFocusPage, 200); }
   if (name === 'landing') { setTimeout(initLandingReveal, 100); }
 }
 
@@ -750,12 +794,13 @@ function initGraph() {
 // ═════════════════════════════════
 //  FOCUS TIMER + STATS
 // ═════════════════════════════════
+// ══════ FOCUS DATA ══════
 const focusData = {
   running:false, sec:25*60, total:25*60, interval:null,
-  sessions:0, minutes:0, currentCat:'study',
-  // Per-category minutes
+  sessions:0, minutes:0, currentCat:'study', taskName:'',
   catMins: { study:0, create:0, think:0, read:0, review:0 },
-  sessionLog: [] // [{cat, mins, time}]
+  sessionLog: [],
+  dailyGoal: 120 // minutes
 };
 const catLabels = { study:'📖 学习', create:'✏️ 创作', think:'💭 思考', read:'📚 阅读', review:'🔄 复盘' };
 const catColors = { study:'#5fa888', create:'#e8a85c', think:'#c0766b', read:'#e2b443', review:'#588157' };
@@ -763,37 +808,89 @@ const catColors = { study:'#5fa888', create:'#e8a85c', think:'#c0766b', read:'#e
 function updateFocusDisp() {
   const m=Math.floor(focusData.sec/60), s=focusData.sec%60;
   document.getElementById('focusTimeDisp').textContent=String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  // Update progress ring
+  const ring = document.getElementById('focusProgressRing');
+  if(ring){
+    const progress = focusData.sec / focusData.total;
+    const circumference = 2 * Math.PI * 100; // ~628.3
+    ring.style.strokeDashoffset = circumference * (1 - progress);
+  }
 }
+
+function updateGoalBar() {
+  const bar = document.getElementById('goalBar');
+  const label = document.getElementById('goalLabel');
+  if(bar) bar.style.width = Math.min(100, (focusData.minutes / focusData.dailyGoal) * 100) + '%';
+  if(label) label.textContent = Math.round(focusData.minutes) + ' / ' + focusData.dailyGoal + ' 分钟';
+}
+
+function getStreak() {
+  // Simple: count consecutive days with sessions in sessionLog
+  const days = new Set();
+  focusData.sessionLog.forEach(s => days.add(s.date));
+  const today = new Date().toISOString().split('T')[0];
+  let streak = days.has(today) ? 1 : 0;
+  for(let i=1; i<365; i++){
+    const d = new Date(); d.setDate(d.getDate()-i);
+    if(days.has(d.toISOString().split('T')[0])) streak++;
+    else break;
+  }
+  return streak;
+}
+
 function toggleFocusTimer() {
-  const orb=document.getElementById('focusOrb'), btn=document.getElementById('focusBtn');
-  if(focusData.running){clearInterval(focusData.interval);focusData.running=false;orb.classList.remove('running');btn.textContent='▶ 开始专注';return;}
+  const btn=document.getElementById('focusBtn');
+  if(focusData.running){
+    clearInterval(focusData.interval); focusData.running=false;
+    btn.textContent='▶ 开始专注'; btn.classList.remove('running');
+    document.getElementById('focusTaskName').textContent='已暂停';
+    return;
+  }
+  // Grab task name
+  const taskInput = document.getElementById('focusTaskInput');
+  focusData.taskName = taskInput?.value?.trim() || '';
+  document.getElementById('focusTaskName').textContent = focusData.taskName || catLabels[focusData.currentCat];
+
   focusData.interval=setInterval(()=>{
     focusData.sec--; updateFocusDisp();
     if(focusData.sec<=0){
       clearInterval(focusData.interval); focusData.running=false;
       focusData.sessions++; focusData.minutes+=focusData.total/60;
       focusData.catMins[focusData.currentCat]=(focusData.catMins[focusData.currentCat]||0)+focusData.total/60;
-      focusData.sessionLog.unshift({cat:focusData.currentCat,mins:focusData.total/60,time:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})});
-      if(focusData.sessionLog.length>20) focusData.sessionLog.pop();
+      const today = new Date().toISOString().split('T')[0];
+      focusData.sessionLog.unshift({
+        cat:focusData.currentCat, mins:focusData.total/60,
+        task:focusData.taskName,
+        time:new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'}),
+        date:today
+      });
+      if(focusData.sessionLog.length>50) focusData.sessionLog.pop();
       document.getElementById('fSessions').textContent=focusData.sessions;
-      document.getElementById('fMinutes').textContent=focusData.minutes;
-      orb.classList.remove('running'); orb.classList.add('done');
-      btn.textContent='🎉 完成！'; focusData.sec=focusData.total; updateFocusDisp();
-      setTimeout(()=>orb.classList.remove('done'),3000);
+      document.getElementById('fMinutes').textContent=Math.round(focusData.minutes);
+      document.getElementById('fStreak').textContent=getStreak();
+      updateGoalBar();
+      btn.textContent='🎉 完成！'; btn.classList.remove('running');
+      document.getElementById('focusTaskName').textContent='已完成 ✓';
+      focusData.sec=focusData.total; updateFocusDisp();
       drawStatsDonut(); renderSessionLog();
     }
   },1000);
-  focusData.running=true; orb.classList.add('running'); orb.classList.remove('done');
-  btn.textContent='⏸ 暂停';
+  focusData.running=true;
+  btn.textContent='⏸ 暂停中';
+  btn.classList.add('running');
+  document.getElementById('focusTaskName').textContent=focusData.taskName||catLabels[focusData.currentCat];
 }
+
 function setFocusPreset(min,el){
-  if(focusData.running){clearInterval(focusData.interval);focusData.running=false;}
+  if(focusData.running){clearInterval(focusData.interval);focusData.running=false;
+    document.getElementById('focusBtn').classList.remove('running');}
   focusData.total=min*60; focusData.sec=focusData.total; updateFocusDisp();
-  document.getElementById('focusOrb').classList.remove('running','done');
   document.getElementById('focusBtn').textContent='▶ 开始专注';
+  document.getElementById('focusTaskName').textContent='准备开始';
   document.querySelectorAll('#page-focus .focus-presets button').forEach(b=>b.classList.remove('active'));
   el.classList.add('active');
 }
+
 function setFocusCat(cat,el){
   focusData.currentCat=cat;
   document.querySelectorAll('#page-focus .focus-cat-btn').forEach(b=>b.classList.remove('active'));
@@ -803,49 +900,67 @@ function setFocusCat(cat,el){
 function drawStatsDonut() {
   const canvas=document.getElementById('statsDonut');
   if(!canvas) return;
-  const size=200, dpr=window.devicePixelRatio||1;
+  const W=canvas.parentElement?.clientWidth||240, size=Math.min(W,240);
+  const dpr=window.devicePixelRatio||1;
   canvas.width=size*dpr; canvas.height=size*dpr; canvas.style.width=size+'px'; canvas.style.height=size+'px';
   const ctx=canvas.getContext('2d'); ctx.scale(dpr,dpr);
-  const cx=size/2, cy=size/2, r=70, lw=24;
+  const cx=size/2, cy=size/2, r=size*0.32, lw=size*0.10;
   ctx.clearRect(0,0,size,size);
 
   const cats=['study','create','think','read','review'];
   const total=cats.reduce((s,c)=>s+(focusData.catMins[c]||0),0)||1;
   let angle=-Math.PI/2;
 
+  // Background ring
+  ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+  ctx.strokeStyle='rgba(255,255,255,0.05)'; ctx.lineWidth=lw; ctx.stroke();
+
   cats.forEach(cat=>{
     const val=focusData.catMins[cat]||0;
     if(val===0) return;
     const slice=val/total*Math.PI*2;
     ctx.beginPath(); ctx.arc(cx,cy,r,angle,angle+slice);
-    ctx.strokeStyle=catColors[cat]; ctx.lineWidth=lw; ctx.lineCap='round';
-    ctx.stroke();
-    angle+=slice;
+    ctx.strokeStyle=catColors[cat]; ctx.lineWidth=lw; ctx.lineCap='butt';
+    ctx.stroke(); angle+=slice;
   });
 
-  // Center text
-  ctx.fillStyle='#fff'; ctx.font='bold 16px sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillStyle='#fff'; ctx.font=`bold ${size*0.08}px sans-serif`; ctx.textAlign='center'; ctx.textBaseline='middle';
   ctx.fillText(Math.round(total)+'m',cx,cy-4);
-  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font='10px sans-serif';
-  ctx.fillText('总专注时长',cx,cy+14);
+  ctx.fillStyle='rgba(255,255,255,0.4)'; ctx.font=`${size*0.05}px sans-serif`;
+  ctx.fillText('总专注',cx,cy+14);
 
-  // Legend
   const legend=document.getElementById('statsLegend');
   if(legend){
     legend.innerHTML=cats.map(c=>{
-      const v=focusData.catMins[c]||0;
-      return `<div class="stats-legend-item"><span class="stats-legend-dot" style="background:${catColors[c]}"></span>${catLabels[c]}: ${Math.round(v)}分钟</div>`;
-    }).join('');
+      const v=Math.round(focusData.catMins[c]||0);
+      return v>0?`<div class="stats-legend-item"><span class="stats-legend-dot" style="background:${catColors[c]}"></span>${catLabels[c]} ${v}m</div>`:'';
+    }).join('')||'<div style="font-size:0.7rem;color:rgba(255,255,255,0.3)">完成番茄钟开始统计</div>';
   }
 }
 
 function renderSessionLog() {
   const log=document.getElementById('sessionLog');
   if(!log) return;
-  if(focusData.sessionLog.length===0){log.innerHTML='<div style="color:rgba(255,255,255,0.25)">还没有专注记录</div>';return;}
-  log.innerHTML=focusData.sessionLog.slice(0,10).map(s=>{
-    return `<div class="log-entry"><span><span class="log-cat">${catLabels[s.cat]||s.cat}</span></span><span>${s.mins}分钟</span><span style="color:rgba(255,255,255,0.3)">${s.time}</span></div>`;
+  if(focusData.sessionLog.length===0){log.innerHTML='<div style="color:rgba(255,255,255,0.2);text-align:center;padding:16px">专注记录将在这里显示</div>';return;}
+  log.innerHTML=focusData.sessionLog.slice(0,15).map(s=>{
+    return `<div class="log-entry">
+      <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${s.task||catLabels[s.cat]||s.cat}</span>
+      <span class="log-cat">${catLabels[s.cat]||''}</span>
+      <span>${s.mins}m</span>
+      <span class="log-time">${s.time}</span>
+    </div>`;
   }).join('');
+}
+
+// Init focus page
+function initFocusPage() {
+  updateFocusDisp();
+  updateGoalBar();
+  document.getElementById('fStreak').textContent = getStreak();
+  document.getElementById('fSessions').textContent = focusData.sessions;
+  document.getElementById('fMinutes').textContent = Math.round(focusData.minutes);
+  setTimeout(drawStatsDonut, 200);
+  renderSessionLog();
 }
 
 // ══════ CHAT ══════
@@ -889,7 +1004,7 @@ function sendPageChat() {
 // Init stats on focus page load
 document.addEventListener('DOMContentLoaded', ()=>{
   const h=(window.location.hash||'#landing').replace('#','');
-  if(h==='focus'){setTimeout(drawStatsDonut,300);}
+  if(h==='focus'){setTimeout(initFocusPage,300);}
 });
 </script>
 </body>
