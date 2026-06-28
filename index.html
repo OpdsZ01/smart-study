@@ -647,7 +647,7 @@ function initGraph() {
     // Hide input when user clicks away or presses Escape
     const hide = () => { input.style.display='none'; btn.style.display='inline-block'; input.value=''; };
     input.onblur = () => setTimeout(hide, 150);
-    input.onkeydown = (ev) => { if(ev.key==='Escape') hide(); };
+    input.onkeydown = (ev) => { if(ev.key==='Escape') hide(); if(ev.key==='Enter') addGraphNode(); };
   };
 
   window.addGraphNode = function() {
