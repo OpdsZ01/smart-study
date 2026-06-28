@@ -112,7 +112,7 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
 .canvas-wrap:active{cursor:grabbing}
 .canvas-wrap canvas{display:block}
 .graph-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:0.75rem;color:rgba(255,255,255,0.35);pointer-events:none;transition:opacity 0.5s}
-.node-detail{position:absolute;top:16px;right:16px;width:300px;max-height:calc(100% - 32px);background:rgba(22,27,34,0.96);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.1);border-radius:16px;padding:24px;color:rgba(255,255,255,0.9);transform:translateX(340px);transition:transform 0.35s cubic-bezier(0.22,0.61,0.36,1);z-index:5;overflow-y:auto;box-shadow:0 16px 48px rgba(0,0,0,0.5)}
+.node-detail{position:absolute;top:62px;right:16px;width:300px;max-height:calc(100vh - 80px);background:rgba(22,27,34,0.97);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px;color:rgba(255,255,255,0.9);transform:translateX(340px);transition:transform 0.35s cubic-bezier(0.22,0.61,0.36,1);z-index:20;overflow-y:auto;box-shadow:0 16px 48px rgba(0,0,0,0.5)}
 .node-detail.show{transform:translateX(0)}
 .node-detail h4{font-size:1.1rem;margin-bottom:8px}
 .node-detail .nd-type{display:inline-block;padding:3px 10px;border-radius:10px;font-size:0.72rem;font-weight:600;margin-bottom:12px;background:rgba(255,255,255,0.06)}
@@ -490,7 +490,7 @@ function initGraph() {
   let draggingNode = null, draggingCamera = false;
   let dragStart = { x:0, y:0 }, nodeDragStart = { x:0, y:0 };
 
-  const physics = { repulsion:8000, springLen:120, springK:0.04, damping:0.85, centerGravity:0.002 };
+  const physics = { repulsion:12000, springLen:140, springK:0.06, damping:0.88, centerGravity:0 };
 
   function getNodeById(id) { return nodes.find(n => n.id===id); }
   function getVisibleEdges() {
