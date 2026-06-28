@@ -111,7 +111,7 @@ footer .fb{font-weight:800;color:#fff;font-size:1.05rem;margin-bottom:6px}
 .canvas-wrap{flex:1;position:relative;overflow:hidden;cursor:grab}
 .canvas-wrap:active{cursor:grabbing}
 .canvas-wrap canvas{display:block}
-.graph-hint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:0.75rem;color:rgba(255,255,255,0.35);pointer-events:none;transition:opacity 0.5s}
+.graph-hint{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);font-size:0.8rem;color:rgba(255,255,255,0.7);pointer-events:none;transition:opacity 0.5s;background:rgba(0,0,0,0.5);padding:8px 18px;border-radius:20px;border:1px solid rgba(255,255,255,0.1);white-space:nowrap}
 .node-detail{position:absolute;top:62px;right:16px;width:300px;max-height:calc(100vh - 80px);background:rgba(22,27,34,0.97);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,0.12);border-radius:16px;padding:24px;color:rgba(255,255,255,0.9);transform:translateX(340px);transition:transform 0.35s cubic-bezier(0.22,0.61,0.36,1);z-index:20;overflow-y:auto;box-shadow:0 16px 48px rgba(0,0,0,0.5)}
 .node-detail.show{transform:translateX(0)}
 .node-detail h4{font-size:1.1rem;margin-bottom:8px}
@@ -744,7 +744,7 @@ function initGraph() {
   function loop() { physicsStep(); draw(); requestAnimationFrame(loop); }
   loop();
 
-  setTimeout(()=>{const h=document.getElementById('graphHint');if(h) h.style.opacity='0';},8000);
+  // Hint stays visible permanently (removed auto-hide)
 }
 
 // ═════════════════════════════════
