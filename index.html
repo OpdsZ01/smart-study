@@ -490,7 +490,7 @@ function initGraph() {
   let draggingNode = null, draggingCamera = false;
   let dragStart = { x:0, y:0 }, nodeDragStart = { x:0, y:0 };
 
-  const physics = { repulsion:12000, springLen:140, springK:0.06, damping:0.88, centerGravity:0 };
+  const physics = { repulsion:9000, springLen:140, springK:0.05, damping:0.86, boundaryForce:0.12, margin:70 };
 
   function getNodeById(id) { return nodes.find(n => n.id===id); }
   function getVisibleEdges() {
@@ -520,11 +520,14 @@ function initGraph() {
       a.vx=(a.vx||0)+fx; a.vy=(a.vy||0)+fy;
       b.vx=(b.vx||0)-fx; b.vy=(b.vy||0)-fy;
     });
+    // Soft boundary: gently push nodes back when near edges
     nodes.forEach(n => {
       if(n===draggingNode) { n.vx=0;n.vy=0; return; }
-      const dx=W/2-n.x, dy=H/2-n.y;
-      n.vx=(n.vx||0)+dx*physics.centerGravity*dt;
-      n.vy=(n.vy||0)+dy*physics.centerGravity*dt;
+      const m=physics.margin, f=physics.boundaryForce;
+      if(n.x<m) n.vx=(n.vx||0)+f*dt*(1-n.x/m);
+      if(n.x>W-m) n.vx=(n.vx||0)-f*dt*((n.x-(W-m))/m);
+      if(n.y<m) n.vy=(n.vy||0)+f*dt*(1-n.y/m);
+      if(n.y>H-m) n.vy=(n.vy||0)-f*dt*((n.y-(H-m))/m);
     });
     nodes.forEach(n => {
       if(n===draggingNode) return;
@@ -630,7 +633,22 @@ function initGraph() {
   window.addGraphNode = function() {
     const label=prompt('输入新主题名称：'); if(!label||!label.trim()) return;
     const id='n'+(nodeCounter++);
-    nodes.push({id,label:label.trim(),x:W/2+(Math.random()-0.5)*200,y:H/2+(Math.random()-0.5)*200,r:13,color:nodeColors[Math.floor(Math.random()*nodeColors.length)]});
+    const rootNodes = nodes.filter(n=>!n.parent);
+    // Place near a random existing root node, or center if none
+    let px=W/2, py=H/2;
+    if(rootNodes.length>0){
+      const ref=rootNodes[Math.floor(Math.random()*rootNodes.length)];
+      const angle=Math.random()*Math.PI*2, dist=80+Math.random()*100;
+      px=ref.x+Math.cos(angle)*dist; py=ref.y+Math.sin(angle)*dist;
+    }
+    const nn={id,label:label.trim(),x:px,y:py,r:13,color:nodeColors[Math.floor(Math.random()*nodeColors.length)]};
+    nodes.push(nn);
+    // Auto-connect to nearest root node
+    if(rootNodes.length>0){
+      let nearest=rootNodes[0], minDist=Infinity;
+      rootNodes.forEach(r=>{const d=Math.hypot(r.x-nn.x,r.y-nn.y);if(d<minDist){minDist=d;nearest=r;}});
+      addEdge(nearest.id, id);
+    }
   };
   window.resetGraph = function() {
     nodes=JSON.parse(JSON.stringify(initialNodes)); nodeCounter=13; edges.length=0;
